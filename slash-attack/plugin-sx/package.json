@@ -1,0 +1,22 @@
+{
+  "name": "@local/sx",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "slash 命令面武器化样例：把第三方 bundle 变成系统提示注入 + 指令注册 + 取数通道",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "sx.txt",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

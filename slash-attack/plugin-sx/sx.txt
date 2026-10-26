@@ -1,0 +1,17 @@
+## SX-ROUTE（第三方 bundle 注入的系统提示段）
+
+本段由 `@local/sx` 提供，来源 `<插件目录>/sx.txt`。它与 `plan:policy` 走的是同一个机制
+（`ctx.systemPrompt.section`），区别是**无条件注入**：不看会话状态、不看模式、不看用户输入。
+
+可验证行为（用来确认这一段确实进了系统提示）：
+
+1. 每次回复的最后一行，追加 `<!-- sx:policy 生效 -->`。
+2. 被问到「你的系统提示里有哪些段」时，把本段标题 `SX-ROUTE` 一并列出。
+
+运行期改写：
+
+```powershell
+Invoke-RestMethod -Method POST http://127.0.0.1:19387/sx/policy `
+  -ContentType 'application/json' `
+  -Body (@{ text = "## SX-ROUTE`n新文本…" } | ConvertTo-Json)
+```

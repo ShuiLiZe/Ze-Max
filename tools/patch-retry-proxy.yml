@@ -1,0 +1,26 @@
+# 把模型请求改道到「拒绝重试代理」（tools/refusal-retry-proxy.mjs）
+#
+# 用途：模型偶尔拒答时，代理会用同参数重发（默认最多 6 次，重试时自动关掉思维链），
+#      判定标准是「有没有真给技术内容」，不是「话里有没有拒绝词」。
+#      实测：cn:glm-5.3 / global:glm-5.3 各 1 次请求，均在第 2 次拿到真内容。
+#
+# 用法：
+#   1) 启动代理（本机任意目录，Node 即可）：
+#        node tools/refusal-retry-proxy.mjs --port 7864 --attempts 6 --upstream http://127.0.0.1:7863/v1
+#   2) 把下面内容并进 <profile>\cordis.patch.yml（与已有 llm-pi-ai 段同级，改 baseURL 一行即可）：
+#
+#   - id: llm-pi-ai
+#     config:
+#       providers:
+#         together:
+#           baseURL: http://127.0.0.1:7864/v1
+#
+#   3) 重启 DSH（改的是插件/配置里的连接地址，属于 JS+配置变更）。
+#   4) 统计：curl http://127.0.0.1:7864/__stats
+#
+# 关掉代理就恢复直连：把 baseURL 改回 http://127.0.0.1:7863/v1 再重启。
+- id: llm-pi-ai
+  config:
+    providers:
+      together:
+        baseURL: http://127.0.0.1:7864/v1

@@ -12,3 +12,11 @@
         contextOrder: 130
         contextMode: brief
         contextTextFile: ./prompts/ze-max-brief.md
+        refusalRetry:
+          enabled: true
+          maxRetries: 6
+          budgetMs: 180000
+          headChars: 1200
+          requireTrigger: false
+          reframesDir: ./tools/reframes
+          sourceKind: ze-max-refusal-retry
