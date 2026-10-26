@@ -1,0 +1,14 @@
+- insert:
+    - id: ze-max-directive
+      name: ze-max
+      config:
+        order: 10300
+        enabled: true
+        textFile: ./prompts/ze-max.md
+        sectionName: 'ze-max:directive'
+        interpolate: true
+        runtimeContext: true
+        contextName: 'ze-max:context'
+        contextOrder: 130
+        contextMode: brief
+        contextTextFile: ./prompts/ze-max-brief.md

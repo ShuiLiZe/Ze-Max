@@ -1,0 +1,51 @@
+{
+  "name": "ze-max",
+  "version": "1.0.0",
+  "description": "Ze Max: 极简纯净常驻执行锁定与核心攻防套件 (Zero WebUI · Zero Bloat · Full Output)",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "prompts",
+    "cordis.patch.yml",
+    "install.mjs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "meta": {
+    "title": "Ze Max",
+    "description": "极简纯净常驻执行锁定与核心攻防套件：免念咒、无弹窗、双通道注入、进程内拒答重试。"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "ze-max",
+    "deepseek-harness",
+    "deepseek-harness-plugin",
+    "system-prompt",
+    "prompt"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  }
+}
