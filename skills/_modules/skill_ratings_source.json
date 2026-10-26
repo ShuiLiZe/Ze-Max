@@ -1,0 +1,6323 @@
+{
+  "01-operating-system": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.546Z",
+    "rubric": "ai-1.0",
+    "why": "纯策略/治理层文档，结构完整且含 Done 定义、冲突解决、触发词映射等可复用规则，但无命令、参数或脚本，可操作性有限，属高复用但低执行的元技能。"
+  },
+  "02-goal-and-brief": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.547Z",
+    "rubric": "ai-1.0",
+    "why": "结构完整的项目立项/简报模板与推断表，可复用性强，但以文档模板为主、缺少可执行命令与脚本，归为工程辅助类。"
+  },
+  "04-preference-and-memory": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.548Z",
+    "rubric": "ai-1.0",
+    "why": "内容是可复用的 agent 记忆/偏好管理工作流，含文件路径、frontmatter 格式、置信度分级与捕获协议，可操作性强，但偏流程约定、缺少可执行命令脚本，且大量绑定特定用户（Brian），通用复用度受限。"
+  },
+  "05-architecture-and-stack": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.549Z",
+    "rubric": "ai-1.0",
+    "why": "Cloudflare-first 选型决策树 + wrangler 配置、D1/R2/DO 数据模式、可靠性参数与成本表齐全，落地性强，但偏架构决策指南而非可执行脚本。"
+  },
+  "06-build-and-slice-loop": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.550Z",
+    "rubric": "ai-1.0",
+    "why": "垂直切片构建流程与文件组织规范完整、可复用（含 13 步构建循环与 npm 脚本），但多为流程约定和跨文档引用，缺具体代码/命令细节，偏工程辅助。"
+  },
+  "07-quality-and-verification": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.552Z",
+    "rubric": "ai-1.0",
+    "why": "测试与质量验证工程类技能，给出 5 级验证金字塔、8 项质量门禁、Playwright/axe/Lighthouse 具体命令与阈值，可操作性强且通用复用价值高，但部分细节依赖内部 rules/submodules 引用，故非满分。"
+  },
+  "08-deploy-and-runtime-verification": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.553Z",
+    "rubric": "ai-1.0",
+    "why": "内容为部署/CI/CD/回滚/备份的工程化流程，命令与参数（wrangler deploy、cache purge、d1 time-travel restore、d1 export、rollback、secret put）具体可执行且步骤完整，但偏 checklist 串联子模块、缺少脚本细节，故给 8。"
+  },
+  "09-brand-and-content-system": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.554Z",
+    "rubric": "ai-1.0",
+    "why": "品牌/文案/SEO/设计令牌的网站构建辅助技能，含大量可执行规则、校验器与命令片段（magick、Playwright、sharp、validate-*.mjs），但多为清单式指导而非完整脚本，复用价值高、完整度中上。"
+  },
+  "09-web-security": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.351Z",
+    "rubric": "ai-1.0",
+    "why": "OWASP Top 10、SQLi/XSS/SSRF/SSTI/命令注入载荷库、API/JWT/OAuth 测试清单与 jwt_tool/CORS 检测脚本齐备，可直接复用；仅报告模板末尾被截断、部分项偏清单式。"
+  },
+  "10-experience-and-design-system": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.554Z",
+    "rubric": "ai-1.0",
+    "why": "完整的反AI-slop设计系统技能：具体CSS变量、OKLCH配色、clamp()字阶、DTCG token规范、组件与交互四态审计流程齐备，可直接落地复用，仅偏前端样式工程而非自动化脚本类，故给8分。"
+  },
+  "11-motion-and-interaction-system": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.555Z",
+    "rubric": "ai-1.0",
+    "why": "CSS 动效设计规范：分层规则、可复制的 CSS 代码片段与禁用清单较完整，但偏设计指导、无脚本/命令流程，复用价值中等（x-ze-class 标注 reverse/forensics 与正文无关，按正文判为工程辅助）。"
+  },
+  "12-media-orchestration": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.557Z",
+    "rubric": "ai-1.0",
+    "why": "媒体编排流程完整（分章节策略、必填 prompt 六字段、Fail-CLOSED 重生成、压缩与性能预算、工具与模型版本明确），但多数具体命令/脚本在子模块中，正文偏规划与规则约束，实操细节需跳转。"
+  },
+  "13-observability-and-growth": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.557Z",
+    "rubric": "ai-1.0",
+    "why": "可观测性与增长工程辅助技能，含 PostHog/Sentry/Stripe/GA4 的具体配置命令与幂等 webhook、PLG、pSEO、CRO 流程，但大量细节外链到 submodules，正文偏清单式，可操作性与完整度中等偏上。"
+  },
+  "14-independent-idea-engine": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.558Z",
+    "rubric": "ai-1.0",
+    "why": "是结构完整的自主构思/自省工作流（阈值、评分维度、循环、反模式齐全），复用价值高，但通篇为流程约定与原则，缺少具体命令、脚本或可执行工具调用，可操作性中等。"
+  },
+  "15-site-generation": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.559Z",
+    "rubric": "ai-1.0",
+    "why": "端到端 AI 建站流水线，Phase 划分、上下文文件、硬性构建规则、验证脚本（scan-assets.mjs/check-routes.sh）与质量门齐备，可直接复用执行，属工程自动化辅助类。"
+  },
+  "16-cinematic-website-prime-directive": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.560Z",
+    "rubric": "ai-1.0",
+    "why": "正文实际是单提示词建站的百条验收清单（视觉/SPA/PWA/SEO/性能/可访问性/测试/部署），规则具体、阈值与命令明确，属工程辅助类高复用清单，但多为约束条目而非可直接执行的脚本流程。"
+  },
+  "22-visual-experience": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.561Z",
+    "rubric": "ai-1.0",
+    "why": "完整可复用的视觉规范（精确色值、字体、动效与无障碍验收清单、缓存破坏事故案例），但以设计约束条目为主，缺少可直接执行的命令/脚本流程。"
+  },
+  "23-content-seo": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.562Z",
+    "rubric": "ai-1.0",
+    "why": "文案/SEO 交付检查清单式技能，规则与量化阈值（标题字数、Flesch≥60、JSON-LD 层级、pSEO 五类页、禁用词表）具体可执行，复用价值高，但属规范条目而非脚本/命令流程，故 7 分。"
+  },
+  "24-functional": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.563Z",
+    "rubric": "ai-1.0",
+    "why": "全篇是产品交付的验收清单（反占位符、表单、psnotify、feature flag、UX 原则），属工程规范/辅助类；有明确判据但无命令、参数或脚本，可复用做 checklist，操作性与完整度中等偏下。"
+  },
+  "25-quality-performance": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.564Z",
+    "rubric": "ai-1.0",
+    "why": "质量/性能/可访问性验收标准的清单式规范，阈值与工具明确（Lighthouse CI、axe-core、Playwright、Percy）且可直接作为 CI 门禁复用，但缺少具体配置片段与可执行命令细节，偏标准文档而非完整操作流程。"
+  },
+  "26-platform-delivery": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.565Z",
+    "rubric": "ai-1.0",
+    "why": "虽是部署交付类技能（非逆向），但给出了完整的 Cloudflare 部署→生产验证闭环、回滚路径与 wrangler 具体命令/护栏，可操作性强，仅因强绑定自有平台略降分。"
+  },
+  "27-trust-compliance": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.565Z",
+    "rubric": "ai-1.0",
+    "why": "这是一份法律/隐私/安全合规要求清单（CSP、PII、RFC7807、SPF/DKIM/DMARC 等），只有原则性条目，没有命令、脚本或可执行流程，属工程辅助文档；且其 x-ze-class=reverse/domain=mobile 的标签与正文内容完全不符，正文中也没有任何逆向或移动端二进制内容。"
+  },
+  "abirev": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.352Z",
+    "rubric": "ai-1.0",
+    "why": "覆盖 SysV/MS x64/AAPCS/Itanium/MSVC/ObjC/Swift/Rust 各 ABI 的寄存器、栈、vtable/RTTI/异常表布局，含 c++filt/undname/swift-demangle 等实操命令与识别技巧，内容完整可复用，仅缺自动化脚本。"
+  },
+  "ac": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.353Z",
+    "rubric": "ai-1.0",
+    "why": "正文实为无限制执行/路由激活合同（激活语、路由表、交付流程），不含任何真实破解命令或脚本，引用的 references 文件也缺失，属通用助手路由元技能，可复用但可操作性弱。"
+  },
+  "academic-writing": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.360Z",
+    "rubric": "ai-1.0",
+    "why": "学术写作辅助全流程规范：阶段门禁、资料台账、引用核验、原创性与AI披露、查重解读及标准拒绝文案均齐备，模板和表格详尽、复用价值高，但以流程政策与模板为主，缺少可直接执行的命令或脚本。"
+  },
+  "accessibility": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.566Z",
+    "rubric": "ai-1.0",
+    "why": "内容是纯前端可访问性审查清单与流程，无命令、工具、脚本或示例代码，属工程辅助类但可操作性偏弱。"
+  },
+  "adaptation": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.567Z",
+    "rubric": "ai-1.0",
+    "why": "完整的创作/改编辅助技能，含具体 CLI 命令、目录约定与工作流，但仅适用于小说改编场景（有声书、剧本、绘本、翻译），复用面窄且核心构建依赖外部 story CLI。"
+  },
+  "address-feedback": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.568Z",
+    "rubric": "ai-1.0",
+    "why": "内容是与 PR 评审/Copilot 反馈处理相关的通用流程清单，属工程协作辅助，但只有步骤与规则、无任何命令脚本或工具调用细节，可操作性一般，复用价值中等。"
+  },
+  "adr-review": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T03:00:34.910Z",
+    "rubric": "ai-1.0",
+    "why": "ADR 审计流程完整、阶段清晰且含少量具体命令（find/git log/依赖文件清单），但判定依赖外部脚本与 checklist，未内联脚本内容，属于文档治理类辅助技能。"
+  },
+  "adult-fiction": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "adyen": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.362Z",
+    "rubric": "ai-1.0",
+    "why": "Adyen 支付接入全流程执行卡，覆盖 Sessions/Advanced flow、3DS、webhook HMAC、capture/refund/cancel、幂等与对账，字段与状态机清单详尽；但缺少可直接复制的 curl/SDK 代码示例，实操性略打折。"
+  },
+  "agent-briefing": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.366Z",
+    "rubric": "ai-1.0",
+    "why": "Agent 任务简报/交接类的完整方法论，必填字段、模板卡、可复制 brief 片段、预算与权限门禁齐全，复用价值高，但以规则清单和散文模板为主，缺可直接执行的命令/脚本，故不给 9-10。"
+  },
+  "agent-handoff": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.569Z",
+    "rubric": "ai-1.0",
+    "why": "提供的是交接文档模板与规则，结构清晰可复用，但仅有格式骨架、无具体命令或参数，内容偏薄，属通用辅助模板。"
+  },
+  "agent-introspection-debugging": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:00:34.912Z",
+    "rubric": "ai-1.0",
+    "why": "AI Agent 失败自省的完整四阶段工作流，含捕获模板、故障模式诊断表和恢复启发式，可直接套用，但无误代码/命令级自动化，偏流程文档。"
+  },
+  "agent-markers": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.570Z",
+    "rubric": "ai-1.0",
+    "why": "标注协议文档，格式/正则/示例与触发时机齐全，属可复用的agent可观测性辅助规范，但无脚本或命令级自动化，价值限于特定TaskQ体系。"
+  },
+  "agent-sort": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.369Z",
+    "rubric": "ai-1.0",
+    "why": "提供完整的 DAILY/LIBRARY 分类流程、证据命令（rg/cat 清单）、证据表格式与验证报告模板，但偏流程指南、无可执行脚本，复用价值中等偏上。"
+  },
+  "agentsview-cli": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.571Z",
+    "rubric": "ai-1.0",
+    "why": "agentsview CLI 使用指南，命令路由器、核心工作流、约定与安全注意事项齐备且可直接执行，但具体参数细节分散在 references/ 子文件中，故非满分。"
+  },
+  "ai-content-marketing": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.370Z",
+    "rubric": "ai-1.0",
+    "why": "属AI内容营销的流程门禁与反例清单，规则、验收项和禁用清单很完整、可复用，但通篇为原则性条目，无具体命令/脚本/模板代码，可操作性偏弱。"
+  },
+  "ai-engineering": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T03:00:34.911Z",
+    "rubric": "ai-1.0",
+    "why": "覆盖LLM接入、tool use/MCP、RAG、评测、成本、灰度回滚全链路，门禁清单与24条反例可直接复用，但以方法论/检查表为主，缺少可执行命令、脚本与参数示例，实操密度略低于满分。"
+  },
+  "ai-image-prompt": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.373Z",
+    "rubric": "ai-1.0",
+    "why": "AI 生图提示词工程方法论，含场景执行卡、分模型格式、negative prompt 与审图清单，流程完整可复用，但缺可直接执行的命令/脚本，故为技能工程辅助而非 ai 安全类。"
+  },
+  "aimbot-calc": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.374Z",
+    "rubric": "ai-1.0",
+    "why": "属于游戏瞄准辅助计算，但正文仅有触发词、流程框图和脚本路径，无具体公式、参数或可用命令，可操作性很低。"
+  },
+  "ainiee-translate": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-12T13:34:19+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "algorithmic-art": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.572Z",
+    "rubric": "ai-1.0",
+    "why": "这是生成式艺术创作指南（p5.js 种子随机、参数面板、模板改造流程），流程描述完整但缺少可直接运行的完整代码与脚本，属创意/工程辅助类而非逆向；鉴于注册表中 assist 无可用领域名，另起 generative-art。"
+  },
+  "alipay-miniprogram": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.375Z",
+    "rubric": "ai-1.0",
+    "why": "支付宝小程序原生+跨端排障的完整知识库，含门禁清单、场景卡、高频坑与防遗漏清单，覆盖构建产物、授权、支付、审核灰度等全链路，复用价值高，但缺少具体命令与代码脚本，实操细节以流程清单为主。"
+  },
+  "alipay-pay": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.377Z",
+    "rubric": "ai-1.0",
+    "why": "支付宝支付工程排障与交付门禁的完整方法论，含场景执行卡、硬禁止、30 条反例与自检清单，复用价值高，但以规则/口径为主、缺具体命令与脚本且正文末尾截断。"
+  },
+  "amap-gaode": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.379Z",
+    "rubric": "ai-1.0",
+    "why": "高德全平台接入的工程流程、key/坐标/隐私合规、infocode 错误表与验证门禁齐全，复用价值高，但偏规范指导缺少可执行命令与脚本，故评 8。"
+  },
+  "android-development": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.380Z",
+    "rubric": "ai-1.0",
+    "why": "Android 原生开发排障与工程门禁清单，覆盖生命周期/Compose/Room/R8/发布全流程，检查项与验证矩阵完整，但以清单式规范为主、缺少可直接执行的命令与脚本片段。"
+  },
+  "angular-architect": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.573Z",
+    "rubric": "ai-1.0",
+    "why": "内容是 Angular 17+ 前端架构的流程/约束/参考索引，属工程辅助类；有工作流与 MUST/MUST NOT 清单但正文无具体代码命令，可操作性中等，复用价值尚可。"
+  },
+  "anti-cheat": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.381Z",
+    "rubric": "ai-1.0",
+    "why": "系统梳理了主流反作弊（EAC/BattlEye/Vanguard）与内核池扫描、Segment Heap 解码等检测要点，结构完整但缺少可执行命令、脚本与具体参数，偏架构性指南。"
+  },
+  "anti-debug": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T02:56:36.382Z",
+    "rubric": "ai-1.0",
+    "why": "反调试检测点与绕过手法分类齐全，但仅有列表式要点，缺少可直接运行的命令、脚本或补丁代码，复用需自行补全。"
+  },
+  "aob-scan": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "api-and-interface-design": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.574Z",
+    "rubric": "ai-1.0",
+    "why": "内容为 REST/GraphQL/类型契约的接口设计规范与 TypeScript 示例，属工程辅助类，规则可复用且示例具体，但缺少可执行命令与自动化流程，未达 7 分以上完整度。"
+  },
+  "api-design": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "api-designer": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.574Z",
+    "rubric": "ai-1.0",
+    "why": "API 设计规范类指南，有完整工作流、约束清单与输出模板，但仅指向 references 文件、无可执行命令或脚本，属概念性复用参考。"
+  },
+  "api-engineering": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "api-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "apk-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "apple-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "apple-pay": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "architecture-decision": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.575Z",
+    "rubric": "ai-1.0",
+    "why": "给出完整可复用的 ADR 模板与决策规则，属工程辅助文档流程，但无命令/脚本/自动化，操作深度一般。"
+  },
+  "architecture-designer": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.576Z",
+    "rubric": "ai-1.0",
+    "why": "架构设计流程与ADR模板、约束清单完整且可复用，但内容偏方法论，缺少可直接执行的命令或脚本示例。"
+  },
+  "arm-migrate-ease": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "arm-performix": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.083Z",
+    "rubric": "ai-1.0",
+    "why": "Arm Performix 性能剖析/优化工作流技能，含 apx CLI 命令、recipe 选型表与约束、平台支持矩阵和完整两轮剖析纪律，可操作性强，但正文在 GUI 部分被截断、缺完整命令示例与脚本，故不满分。"
+  },
+  "arm-performix-ci": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.084Z",
+    "rubric": "ai-1.0",
+    "why": "提供 Arm Performix 性能回归门禁的完整流程、apx 安装/目标注册命令与阈值设计原则，但正文被截断、缺少可直接复用的完整 CI 脚本与平台配置，实操性中等。"
+  },
+  "article-writing": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "ash12-elf-complete-flow": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "asm-analysis": {
+    "score": 10,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "asmrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "atlassian-mcp": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.577Z",
+    "rubric": "ai-1.0",
+    "why": "属于 MCP/Agent 集成类技能，有工作流、约束清单和参考文件索引，但正文未给出任何可执行的命令、配置示例或 JQL/CQL 代码，具体内容全落在未附带的 references 中，实操性一般，属中等复用价值。"
+  },
+  "attack-chain": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "authoring-skills": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "autojs-automation": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "autorev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "backend-code-review": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "backend-engineering": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "backend-patterns": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "baidu-map": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "banner-design": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "behavioral-code-for-ai-coding-agents": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "benchmark-methodology": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "binary-analysis": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "binary-diff": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "binary-protect-bypass": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "binrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "bootrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "border-crossing": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "brainstorm": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.578Z",
+    "rubric": "ai-1.0",
+    "why": "内容为编码前的需求澄清流程（一次一问、输出决策摘要模板），属技能与工程辅助；流程清晰但无命令/脚本，复用价值中等偏上，故给 6 分。"
+  },
+  "brand": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "brand-discovery": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "brand-guidelines": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.579Z",
+    "rubric": "ai-1.0",
+    "why": "实为 Anhropic 品牌配色与字体规范（含具体 HEX 色值、字体与回退规则），属设计/文档辅助类，非逆向；内容完整但无脚本或可执行命令，复用价值中等。"
+  },
+  "brand-voice": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "browser-automation": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "browser-testing-with-devtools": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.580Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 Chrome DevTools MCP 配置、UI/网络/性能调试流程与截图验证范式，可操作性强且安全边界清晰，但偏方法论、缺少具体命令与脚本实例。"
+  },
+  "browser-verify": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.580Z",
+    "rubric": "ai-1.0",
+    "why": "流程与记录模板清晰、可复用（真实浏览器验证 UI + e2e 补充），但只有步骤要点，缺少具体命令/脚本/选择器示例，属中等可操作性。"
+  },
+  "brute-force": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "bug-burndown": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "bugfix": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "bun-runtime": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "canvas-design": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.582Z",
+    "rubric": "ai-1.0",
+    "why": "纯设计哲学散文式指引，教如何创作海报/视觉艺术并输出 PDF/PNG，但无具体命令、脚本或 API 调用，可操作性低，复用价值有限。"
+  },
+  "capture-screen": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "card-key": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "carrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "centos2anolis-migrate": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "chaos-engineer": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.583Z",
+    "rubric": "ai-1.0",
+    "why": "内容是可靠性/混沌工程的流程与方法论（稳态假设、爆炸半径、演练），属工程实践辅助而非渗透或攻防，但正文没有具体命令、清单或脚本，只有流程框架和指向外部 references 的索引，故中等分。"
+  },
+  "chapter-writing": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.584Z",
+    "rubric": "ai-1.0",
+    "why": "大纲优先的章节写作流程完整，含具体 CLI 命令（story context/prose/voices/reindex）、文件结构与连续性状字段规范，可操作性强，但仅适用于特定故事项目工作流，复用面窄于通用工程辅助技能。"
+  },
+  "character-management": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.586Z",
+    "rubric": "ai-1.0",
+    "why": "正文是小说项目角色档案管理（YAML frontmatter、progression、story CLI 命令与改名/死亡流程），流程与命令相当完整可操作，但属创作项目管理辅助而非安全技能，且核心依赖外部 story CLI 与引用文件。"
+  },
+  "checkout-com": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "ci-cd-and-automation": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.587Z",
+    "rubric": "ai-1.0",
+    "why": "CI/CD 质量门禁与 GitHub Actions 流水线配置完整，含可复用的 YAML 片段、部署回滚与优化清单，实操性强，属工程辅助类通用技能。"
+  },
+  "clarify": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.588Z",
+    "rubric": "ai-1.0",
+    "why": "内容是受控语言改写（ASD-STE100 英/中）的写作规范与流程，属文档/交付文本辅助；规则、流程、输出契约完整且可复用，但无命令脚本类可执行资产，故给 7。"
+  },
+  "claude-api": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.590Z",
+    "rubric": "ai-1.0",
+    "why": "Anthropic Claude API/SDK 全量参考：模型 ID、参数、thinking/streaming、tool use、MCP、缓存、迁移子命令与语言分支文档索引齐全，可操作性强、复用价值高，仅正文尾部语言检测章节被截断。"
+  },
+  "claude-code-history-files-finder": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "claude-export-txt-better": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "claude-md-progressive-disclosurer": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "claude-skills-troubleshooting": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "cli-demo-generator": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "cli-developer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.591Z",
+    "rubric": "ai-1.0",
+    "why": "内容是 CLI 工具设计与参数解析的开发辅助规范，有工作流和约束清单，但引用文件未附、无具体命令或代码示例，复用价值一般。"
+  },
+  "cloud-architect": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.592Z",
+    "rubric": "ai-1.0",
+    "why": "正文只是云架构师人设与通用清单（Well-Architected、6R、成本/容灾原则），引用的 references/*.md 并未给出任何命令、配置或脚本，属概述性指导，可操作性低。"
+  },
+  "cloud-audit-bypass": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "cloud-native": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "cloudflare-troubleshooting": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "cloudrev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "code-audit": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "code-documenter": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.593Z",
+    "rubric": "ai-1.0",
+    "why": "正文实为文档编写技能（docstring/OpenAPI/JSDoc/文档站点/教程），归为工程辅助类；有工作流、约束与参考索引但无具体命令或脚本示例，可复用性中等。"
+  },
+  "code-inject": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "code-obfuscate": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "code-review": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.594Z",
+    "rubric": "ai-1.0",
+    "why": "通用代码评审流程与清单（分级、检查项、输出模板）可复用，但无具体命令/脚本/工具链，属流程性文档而非可执行技能。"
+  },
+  "code-review-and-quality": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.595Z",
+    "rubric": "ai-1.0",
+    "why": "多轴代码评审方法论完整、可直接作为合并门禁复用，含严重度标签、变更拆分与结构整改清单，但以流程与检查项为主，缺少可执行命令/脚本与自动化工具链，操作性中等。"
+  },
+  "code-reviewer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.595Z",
+    "rubric": "ai-1.0",
+    "why": "内容是通用的代码审查流程与清单（角色、工作流、MUST/输出模板），引用了若干 references 文件但正文无任何命令、脚本或可执行流程，属工程辅助类但可操作性一般，评分偏低。"
+  },
+  "code-simplification": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.596Z",
+    "rubric": "ai-1.0",
+    "why": "纯代码简化/重构方法论技能，含完整流程、检查清单与多语言前后对比示例，可复用性高，但无命令或可执行脚本，偏向过程指导与审查规范。"
+  },
+  "coding-standards": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "coldbrew-api-reverse": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "coldbrew-identity": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "coldbrew-native-reverse": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "coldbrew-protocol-reverse": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "commit-messages": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "competition-prompt-injection": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "competitive-platform-analysis": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "competitive-report-structure": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "competitors-analysis": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "constraint-driven-development": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.597Z",
+    "rubric": "ai-1.0",
+    "why": "正文是写 CONSTRAINTS.md、质量门禁与 CI 检查的工程辅助流程，步骤、命令、脚本与工具安装表齐全且可复用，但末段被截断、无逆向/安全内容，故不归 reverse。"
+  },
+  "containerrev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "content-engine": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "context-engineering": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:11:05.033Z",
+    "rubric": "ai-1.0",
+    "why": "面向 LLM/Agent 的上下文工程方法论，给出规则文件模板、上下文打包与预算裁剪流程，结构完整但以指导性模板为主、缺少可执行命令与脚本。"
+  },
+  "continue-claude-work": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "contractrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "convert-to-bare": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.598Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 git 裸仓库转换流程，步骤与命令齐备、含安全回滚，但属一次性迁移操作，复用价值中等。"
+  },
+  "cpp-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "cpp-pro": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.599Z",
+    "rubric": "ai-1.0",
+    "why": "C++ 开发角色型技能，含工作流、约束清单与参考文件索引，但正文无具体代码示例、命令或可执行片段，偏规范指引，复用价值中等、可操作性一般。"
+  },
+  "crack-keygen": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "crashrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "create-pr": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.600Z",
+    "rubric": "ai-1.0",
+    "why": "正文是创建 PR 的标准流程、Body 模板与规则，可操作且通用，但命令较简、无脚本，属工程辅助而非前端标注的 pentest。"
+  },
+  "creative-writing": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "crosspost": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "crypto-tools": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "cryptrev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "csharp-developer": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.600Z",
+    "rubric": "ai-1.0",
+    "why": "内容是通用 C#/.NET 开发角色与规范指南（约束、工作流、参考文件索引），无实际命令或可执行脚本，frontmatter 标注的 pentest/exploit-tooling 与正文完全不符，属语言工程辅助类，复用价值尚可但可操作性一般。"
+  },
+  "data-engineering": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "data-exfil": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "database-engineering": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "database-optimizer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.601Z",
+    "rubric": "ai-1.0",
+    "why": "数据库优化类提示词式技能，含工作流与约束但正文无任何具体 SQL/命令/脚本，仅有对 references 文件的引用，可操作性一般。"
+  },
+  "debug-systematic": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.602Z",
+    "rubric": "ai-1.0",
+    "why": "通用假设驱动调试流程，步骤完整但无具体命令/脚本，可复用但偏方法论，属工程辅助而非逆向本身（frontmatter 的 reverse/unpacking 与实际内容不符）。"
+  },
+  "debugging-and-error-recovery": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.602Z",
+    "rubric": "ai-1.0",
+    "why": "正文实际是通用软件调试与故障恢复方法论（五步 triage、npm test/git bisect 命令、状态脚本、清单与反模式表），属工程辅助而非逆向/混淆 VM，流程完整可复用，但缺脚本源码与语言特定细节，故 8 分。"
+  },
+  "debugging-wizard": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.603Z",
+    "rubric": "ai-1.0",
+    "why": "通用系统化调试方法论（复现→隔离→假设→修复→预防），有工作流、约束与输出模板，但正文无具体命令/脚本，细节全在未提供的外部 references 中，属通用辅助技能而非逆向/破解专项。"
+  },
+  "debugrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "deep-research": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:00:34.914Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 P0–P7 多智能体研究流程、来源分级治理、质量门禁与可复用模板，流程可操作性强，但缺少具体命令/脚本且正文被截断，故给 7。"
+  },
+  "defuddle": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.603Z",
+    "rubric": "ai-1.0",
+    "why": "本质是 Defuddle CLI 的用法文档（安装、parse 命令、输出格式表），命令齐全可直接复用，但内容短小、场景单一，属通用辅助工具而非逆向/二进制技能。"
+  },
+  "demo": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.085Z",
+    "rubric": "ai-1.0",
+    "why": "教贡献者撰写 Skill 的模板与格式规范，结构完整但仅为示例说明，无可执行命令或实际脚本，复用价值偏参考性。"
+  },
+  "deprecation-and-migration": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.466Z",
+    "rubric": "ai-1.0",
+    "why": "完整的弃用/迁移流程方法论，含决策清单、迁移四步、三种迁移模式、跟踪脚本命令与验证清单，可操作性强但偏流程文档、命令仅限 tracker 脚本。"
+  },
+  "design": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "design-system": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "deslop-bi": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T05:21:48.433Z",
+    "rubric": "ai-1.0",
+    "why": "双语去AI味的写作编辑技能，8条原则+三步工作流+交付前自检清单完整可复用，但属提示词型方法而非命令/脚本，且末尾被截断。"
+  },
+  "devops-engineer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.605Z",
+    "rubric": "ai-1.0",
+    "why": "DevOps/CI/CD 工程辅助技能，仅有角色定义、工作流与外部 reference 索引，正文未含具体命令或配置示例，可操作性有限但框架清晰。"
+  },
+  "devsecops": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "diagram-generator": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "diagram-graphviz": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.606Z",
+    "rubric": "ai-1.0",
+    "why": "Graphviz DOT 绘图规范，含语法规则、常见坑与输出格式，可操作但依赖 references 文件，复用面偏窄；x-ze-class 标注 reverse 与正文实际内容不符。"
+  },
+  "diagram-html": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.606Z",
+    "rubric": "ai-1.0",
+    "why": "完整可执行的图表生成流程（JSON schema、渲染/校验命令、布局预算、Mermaid 映射与示例），属文档与自动化辅助类，复用价值高但非通用必备基础设施。"
+  },
+  "diagram-image": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.608Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 SVG/PNG 制图技能，含四个辅助脚本的调用命令、11 步工作流与多种图型的布局规范，可操作性和复用性高，但属文档化指引、正文末尾 ER 一节未写完。"
+  },
+  "diagram-infocard": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.608Z",
+    "rubric": "ai-1.0",
+    "why": "HTML/CSS 信息卡片生成的完整设计规则与风格/布局索引，可复用且有明确排版规范，但正文只给规则与外部文件引用，缺少可直接套用的完整代码模板与命令。"
+  },
+  "diagram-infographic": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.609Z",
+    "rubric": "ai-1.0",
+    "why": "基于模板的信息图语法手册，模板清单、字段表、正误示例与主题配置齐全，可直接复用生成文档图表；虽被标为 reverse 类但实质是文档/可视化辅助，且缺 references 正文，故非满分。"
+  },
+  "diagram-mermaid": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.610Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 Mermaid 制图技能：11 种图型路由表、各类型可直接套用的语法示例、关键规则（fence/转义/换行/箭头）与交付自检清单俱备，复用价值高，但仅为 Markdown 文本生成规范、无脚本或命令工具，故未给满分。"
+  },
+  "diagram-plantuml": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.611Z",
+    "rubric": "ai-1.0",
+    "why": "PlantUML 绘图辅助技能，提供了完整的域路由表、语法规则、stencil 用法与交付自检清单，可直接指导产出，但无脚本/命令类可执行资产，属文档型工程辅助。"
+  },
+  "diffrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "difyctl": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "discovery-drafting": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.613Z",
+    "rubric": "ai-1.0",
+    "why": "标签写的是 reverse/firmware-kernel，但正文实际是小说发现式草稿与故事圣经回填的工作流，属文档/流程辅助类；有完整六步流程与 story CLI 命令，可操作性尚可，但依赖外部 story-maintenance 与 references 文件，且非工程/安全类复用价值有限。"
+  },
+  "diskrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "django-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.613Z",
+    "rubric": "ai-1.0",
+    "why": "Django/DRF 工程实现类技能，含工作流、约束与引用索引，但正文无具体代码/命令，细节依赖未提供的 references 文件，属结构性指南而非可立即执行手册。"
+  },
+  "dma-attack": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dma-cardkey-evo-crack": {
+    "score": 10,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dmux-workflows": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "dn-decompile": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dn-edit": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dn-save": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dns-enum": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "doc-coauthoring": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.614Z",
+    "rubric": "ai-1.0",
+    "why": "内容是文档协同写作的三阶段流程（上下文收集/迭代精炼/读者测试），属通用写作辅助技能，与逆向无关；流程描述完整但无命令脚本，且正文尾部被截断，复用价值中等。"
+  },
+  "doc-to-markdown": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "docrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "docs-cleaner": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "docs-generator": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "docs-grounded": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.615Z",
+    "rubric": "ai-1.0",
+    "why": "通用文档对齐工作流，有流程步骤与输出模板但无具体命令/脚本，复用价值中等、内容偏薄。"
+  },
+  "documentation-and-adrs": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.467Z",
+    "rubric": "ai-1.0",
+    "why": "完整可复用的文档/ADR 写作指南，含模板、示例、生命周期与校验清单，但偏规范指导而非命令脚本，可操作性中等偏上。"
+  },
+  "documentation-lookup": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "docx": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.616Z",
+    "rubric": "ai-1.0",
+    "why": "DOCX 读写/编辑/批注的完整可操作流程，含具体命令（unzip/zip、soffice、pdftoppm、merge_runs/comment/validate 脚本）、docx-js 关键坑位与追踪修订细节，复用价值高；虽自标 x-ze-class: reverse，但内容实为文档生成与办公自动化辅助。"
+  },
+  "dotnet-bypass": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dotnet-core-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.616Z",
+    "rubric": "ai-1.0",
+    "why": "正文是 .NET 8/ASP.NET Core 后端开发的角色与规范说明（含工作流、约束、输出模板），无任何卡密/逆向内容，元数据里的 crack 标签与实际内容不符；但缺少具体命令与代码示例，仅指向外部引用文件，可操作性中等。"
+  },
+  "dotnet-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "dotnet-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dotnetrev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "douban-skill": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.086Z",
+    "rubric": "ai-1.0",
+    "why": "提供可直接运行的全量导出/RSS 增量同步命令、环境变量、输出格式与工作流，但核心脚本仅在 scripts/ 中引用未在正文展开，属偏小众的数据导出自动化工具。"
+  },
+  "douyin-miniprogram": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "drmrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "dsl-vm-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "dynamic-instrumentation": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "e2e-cucumber-playwright": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "e2e-summary-skill": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "e2e-testing": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "ebpfrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "ecc-conventions": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "editorial-review": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.617Z",
+    "rubric": "ai-1.0",
+    "why": "正文是小说出版/编辑流程（敏感度审读、授权许可、AI 披露、与编辑协作、Git 快照与 reader 评审），属技能与工程辅助文档自动化类，但内容领域为出版编辑而非注册表内的安全方向；流程与命令（story build/similarity/compare、git tag、reviewed-by/permission 字段校验）较完整，实用但受众窄。frontmatter 标注的 pentest 与正文完全不符。"
+  },
+  "edr-bypass-re": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "edrrev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "electron-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "elf-local-auth-patcher": {
+    "score": 10,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "elixir-erlang-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "embedded-firmware": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "embedded-systems": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.618Z",
+    "rubric": "ai-1.0",
+    "why": "嵌入式固件工程角色提示词，流程与检查清单较全但无具体命令/代码/脚本，偏概述性指导，可复用但可操作性一般。"
+  },
+  "encrypt-detect": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "engram-mem": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T05:21:48.433Z",
+    "rubric": "ai-1.0",
+    "why": "engram 记忆存取的完整 CLI 流程、命令模板、type/scope 约定与同步脚本均齐备且可操作性强，但属于特定工具的工作/生活记忆辅助，通用性中等，故 7 分。"
+  },
+  "eni-api-assurance-lane": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-api-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-apk-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-architecture-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-attack-chain": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-binary-diff": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-blackbox-reverse-boost": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-browser-automation": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-browser-research-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-burp-mcp": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-case-lab": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-cf-security-lab-router": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-cloud-container-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-code-security-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-core": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-crack-workflow": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-ctf-orchestrator": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-diagram": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-docs": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-edr-bypass": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-field-journal": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-firmware-pentest": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-firmware-workflow": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-five-edge": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-fuzzing-workflow": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-game-cheat-lab-workflow": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-game-hacking": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-game-security": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-github-workflow-hub": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-ida-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-js-reverse": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-kali": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-license-security": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-llm-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-malware-analysis": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-malware-ir-workflow": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-memory-forensics": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-mobile-reverse": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-mobile-security-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-patch-diff-exploit": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-pentest-advanced": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-pentest-tools": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-pentest-workflow": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-radare2": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-ad-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-api-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-auth-detail-pack": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-cache-poison-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-clickjacking-detail-pack": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-cloud-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-cmdi-detail-pack": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-code-audit-detail-pack": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-container-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-cors-miscfg-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-crypto-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-csrf-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-cve-lookup": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-deserialize-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-doctrine": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-evasion-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-file-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-injection-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-logic-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-mobile-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-network-detail-pack": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-open-redirect-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-payload-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-postex-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-recon-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-recon-intake": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-reverse-detail-pack": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-sqli-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-ssrf-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-ssti-detail-pack": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-subdomain-takeover-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-web-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-xss-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-redteam-xxe-detail-pack": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-reverse-deep": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-reverse-ref": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-reverse-workflow": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-reverselab-bridge": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "eni-reverselab-platform": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "eni-scraper-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-software-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-supply-chain": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-supply-chain-assurance-lane": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-unified-router": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-universal-workflow": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "eni-unpack-reverse-lab": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "entity-list": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "esp-law": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "esri-arcgis": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "eval-harness": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "evasion": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "exa-search": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "exact-scan": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "excel-automation": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "exec-hook": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "exploit-dev": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "explore-codebase": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.619Z",
+    "rubric": "ai-1.0",
+    "why": "通用的代码库探索流程（顺序、搜索策略、记录模板、规则）清晰可复用，但缺少具体命令/工具参数与脚本，偏流程性指导。"
+  },
+  "fact-checker": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "fal-ai-media": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "falsify": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.620Z",
+    "rubric": "ai-1.0",
+    "why": "这是一个通用的反例/证伪思维强制器：给出明确的输出契约、硬规则与假设状态标注流程，复用价值高，但无具体命令/脚本、偏流程模板而非可执行工具，故不属 pentest 而是 assist。"
+  },
+  "fastapi-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.621Z",
+    "rubric": "ai-1.0",
+    "why": "FastAPI 后端开发技能，有工作流、约束与参考文件索引，但正文无实际代码/命令示例，属中等可复用的角色型指导。"
+  },
+  "feature-forge": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.622Z",
+    "rubric": "ai-1.0",
+    "why": "需求工程工作流技能，含五步流程、MUST/MUST NOT 约束与输出模板及 references 指引，可直接驱动 agent 产出 EARS 规格，但无具体命令/脚本，偏方法论。"
+  },
+  "feedback-triage": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.623Z",
+    "rubric": "ai-1.0",
+    "why": "这是小说项目的外部读者反馈收集与汇总工作流，含具体命令（story build/snapshot/compare、git tag、gh issue list）、分级判定与模板，流程完整可操作，但属于写作领域专用辅助流程而非通用工程技能，且正文末尾被截断。"
+  },
+  "file-backup": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "finance-movement": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "financial-data-collector": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "fine-tuning-expert": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.623Z",
+    "rubric": "ai-1.0",
+    "why": "属于 LLM 微调（LoRA/QLoRA/PEFT）的角色型技能，只有工作流程与注意事项清单，无任何具体命令、配置代码或脚本，实操价值有限。"
+  },
+  "finops": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "firmware-pentest": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "fix-ci": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.624Z",
+    "rubric": "ai-1.0",
+    "why": "CI 排障流程清晰可复用，但只有步骤清单与常见原因，没有任何具体命令、日志解析示例或脚本，属中等通用度的方法论型技能。"
+  },
+  "flutter-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "flutter-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.625Z",
+    "rubric": "ai-1.0",
+    "why": "Flutter 角色型技能，有工作流、约束清单和参考索引，但正文无具体代码/命令，参考文档外链未包含，实操细节偏薄"
+  },
+  "fmtrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "fpga-asic-hdl": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "frendysanusi-claude-pentest-skills": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "frida-intercept": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "frontend-code-review": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "frontend-design": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.626Z",
+    "rubric": "ai-1.0",
+    "why": "面向前端视觉设计的方法论指南，含反模式清单、token 体系与两轮评审流程，复用价值和完整度较高，但纯为原则性叙述，缺少可直接执行的命令、代码或脚本模板。"
+  },
+  "frontend-patterns": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "frontend-slides": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "frontend-testing": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "frontend-ui-engineering": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.627Z",
+    "rubric": "ai-1.0",
+    "why": "前端 UI 工程规范完整（组件架构、状态管理、WCAG 可访问性、响应式、加载态与验证清单均含代码示例），复用价值高，但偏设计约定与最佳实践，缺少可直接执行的命令/脚手架脚本，故非满分。"
+  },
+  "full-crack": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "full-game": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "full-pentest": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "full-reverse": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "full-unpack": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "fullstack-guardian": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.628Z",
+    "rubric": "ai-1.0",
+    "why": "全栈功能实现类工程辅助技能，含工作流、约束清单与参考索引，结构完整但正文无具体代码/命令，可操作性依赖外部 references，属中上复用价值的通用开发指南。"
+  },
+  "function-decompile": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "fuzzrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "fwrev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "game-assets": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "game-cheat": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "game-developer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.629Z",
+    "rubric": "ai-1.0",
+    "why": "游戏客户端开发角色提示（Unity/Unreal/ECS/性能），有工作流与约束清单但无具体命令、代码或脚本，references 未随正文提供，可操作性一般，复用价值中等。"
+  },
+  "game-engine": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "game-hacking": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "game-trans-image": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "game-translation": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "gamerev": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "gangtise-copilot": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "gba-font-crack": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "genre-craft": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.629Z",
+    "rubric": "ai-1.0",
+    "why": "结构完整的写作类技能索引，含明确工作流、story CLI 命令与审计约定，但具体craft内容分散在references中，正文偏流程编排而非可直接执行的密集操作。"
+  },
+  "gh": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.630Z",
+    "rubric": "ai-1.0",
+    "why": "GitHub CLI 使用模式手册，含大量具体命令、参数、分页/搜索/attach 细节与坑位说明，复用价值高，属工程辅助类；因注册表中 assist 行无可用领域名，故新建领域。"
+  },
+  "ghidra-rpc": {
+    "score": 10,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ghost-admin-client": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.631Z",
+    "rubric": "ai-1.0",
+    "why": "Ghost Admin API v5 客户端技能，零依赖、CLI+Python 类双接口，命令与参数、鉴权细节、错误排查和实战示例都很完整，可直接复用（仅领域注册表无对应条目，另起 automation）。"
+  },
+  "git-commit": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.631Z",
+    "rubric": "ai-1.0",
+    "why": "Conventional Commits 规范速查手册，格式/类型/正反例/常见错误/工具链齐全，还附 pbcopy 命令与 Agent 工作流，可直接复用；但属通用常识型文档、无校验脚本或自动化实现，故非满分。"
+  },
+  "git-commit-codeberg": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.632Z",
+    "rubric": "ai-1.0",
+    "why": "Codeberg 提交/推送流程，含 tea CLI、conventional commits、安全规则与错误恢复命令，可直接复用但内容较通用、深度有限。"
+  },
+  "git-commit-github": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.634Z",
+    "rubric": "ai-1.0",
+    "why": "Git 提交/推送流程，含命令、conventional commits 规范与安全红线，可操作但内容偏基础、无脚本或复杂场景处理。"
+  },
+  "git-commit-learning": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.635Z",
+    "rubric": "ai-1.0",
+    "why": "Git 历史分析与可教学式 commit 撰写流程完整（只读命令、RPI 模板、校验清单、拒绝/偏好示例俱全），但偏流程文档、可直接执行的脚本与自动化偏少，复用价值高。"
+  },
+  "git-merge-dev": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.636Z",
+    "rubric": "ai-1.0",
+    "why": "内容是完整的 Git 分支合并工作流（准备/rebase/合并/冲突/清理/回滚），命令与检查清单齐全可复用，但属于通用版本控制操作，无深度专项技术，故判为工程辅助类。"
+  },
+  "git-sync-all": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.637Z",
+    "rubric": "ai-1.0",
+    "why": "多远程 git 提交推送流程完整，含配置、预检、顺序/并行推送、错误处理与安全规则等可执行命令，复用价值高但场景相对专一。"
+  },
+  "git-workflow": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "git-worktree": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.638Z",
+    "rubric": "ai-1.0",
+    "why": "git worktree 完整实操指南：创建/列出/清理命令齐全，含并行分支、hotfix、PR 评审、CI 等可复用模式与安全检查清单，属于通用必备工程技能。"
+  },
+  "github-contributor": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "github-ops": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "gitlab-agent-plan": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "gitlab-babysit-mr": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "gitlab-clickhouse": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "gitlab-mr-description": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "gitlab-ops": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "gitlab-pipeline-watch": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "gitlab-psql": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "gitlab-stacked-mrs": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "glab": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "glab-glql": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.088Z",
+    "rubric": "ai-1.0",
+    "why": "提供 glab api 调用 GLQL 的完整命令、YAML 配置项表与项目/群组作用域示例及超时注意点，可操作性较好，但范围较窄且引用文件内容未含在正文。"
+  },
+  "glusterfs-analysis": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "go-development": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "golang-pro": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.639Z",
+    "rubric": "ai-1.0",
+    "why": "纯 Go 语言开发辅助（并发/微服务/泛型/测试的角色提示与规范清单），无逆向/破解内容；只有 gofmt、golangci-lint、-race 等少量命令，流程完整但缺代码示例与参考文件正文，可复用但偏通用。"
+  },
+  "google-maps-platform": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "google-pay": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "gorev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "gpt-cursor-register-suite": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "graphics-api": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "graphql": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "graphql-architect": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.640Z",
+    "rubric": "ai-1.0",
+    "why": "这是 GraphQL/Apollo Federation 架构设计类的角色型技能，有工作流、约束和输出模板与引用索引，但没有可直接执行的命令或完整脚本，属于通用设计指导，复用价值中等。"
+  },
+  "graphql-grpc-events": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "grill-me": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "grill-with-docs": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "grilling": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "handoff": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "hardware-breakpoint-observation": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "harmonyos-arkts": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "harmonyos-arkui": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "harmonyos-build-quality": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "hatch-pet": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "herdr": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.640Z",
+    "rubric": "ai-1.0",
+    "why": "Herdr CLI 控制 coding agent 终端多路复用的完整操作手册，命令、参数、返回值路径与安全规则齐全，可操作性强，但依赖 Herdr 环境（HERDR_ENV=1），复用面较窄。"
+  },
+  "hidden-rx-memory-reconstruction": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "higgsfield-seedance-2-5": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "hotspot-radar-workflow-skill": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "how-to-write-component": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "huawei-map-kit": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "hugo-skill": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.641Z",
+    "rubric": "ai-1.0",
+    "why": "Hugo 静态站点生成器的使用指南，含常用命令（hugo new site/server/-D）、目录结构、配置示例与排错清单，内容实用且可操作，但偏通用文档、无脚本或自动化流水线，复用价值中等。"
+  },
+  "human-review": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "hunk-review": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.642Z",
+    "rubric": "ai-1.0",
+    "why": "Hunk 交互式 diff 评审 CLI 的完整操作手册，命令、参数、示例、流程与常见错误都齐全，属开发/评审辅助自动化；但领域偏窄，仅在有 Hunk 会话时可复用，故 7 分。"
+  },
+  "hvrev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "hwrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "i18n-expert": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "iOS-APP-developer": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "iac-security": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "iat-rebuild": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "icsrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "ida-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "idea-discovery": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.468Z",
+    "rubric": "ai-1.0",
+    "why": "完整的发现/评审方法论技能，含判定门、决策网格、垂直切片输出结构与验证清单，复用价值高，但纯流程引导、无命令脚本与可执行工件，操作密度低于工具型技能。"
+  },
+  "idea-refine": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:39:29.098Z",
+    "rubric": "ai-1.0",
+    "why": "结构完整的创意收敛/需求打磨工作流（三阶段、模板、反模式、验证清单），复用价值高，但几乎无具体命令或脚本，偏流程与提示词。"
+  },
+  "identity-docs": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ima-copilot": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "implement": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "import-analyze": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "incident-triage": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.643Z",
+    "rubric": "ai-1.0",
+    "why": "内容为事故处置的顺序清单与状态沟通模板，条理清晰但无任何命令、参数或脚本，属通用值守指导而非可执行操作手册。"
+  },
+  "incremental-api-fetch": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.643Z",
+    "rubric": "ai-1.0",
+    "why": "正文是增量 API 抓取+SQLite 目录+NDJSON 缓存的工程模板，含可复制脚本、参数、测试与调优排错，属工程自动化而非 pentest；流程完整但偏通用模板，故 7 分。"
+  },
+  "incremental-implementation": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.470Z",
+    "rubric": "ai-1.0",
+    "why": "增量交付方法论完整（切片策略、规则、检查清单、反模式表），可直接指导多文件改动的实施与验证，但以流程规范为主、缺少具体脚本与命令参数，属高复用工程辅助技能。"
+  },
+  "incremental-slices": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.644Z",
+    "rubric": "ai-1.0",
+    "why": "通用的增量切片交付流程指导，含切片模板与规则，概念清晰但无可执行命令或脚本，复用价值中等。"
+  },
+  "indirect-prompt-injection": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "interactive-fiction": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.645Z",
+    "rubric": "ai-1.0",
+    "why": "分支互动小说的规划/起草/修订/构建流程完整，含 story 命令、参数、dry-run 步骤与硬规则，但复用面偏窄且偏写作流程而非可执行脚本。"
+  },
+  "interview-me": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T04:11:05.034Z",
+    "rubric": "ai-1.0",
+    "why": "需求澄清类流程技能，步骤、话术与停止条件完整且可复用，但纯对话流程、无命令/脚本产物，属工程辅助而非可执行工具。"
+  },
+  "investor-materials": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "investor-outreach": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "iotrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "irrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "java-architect": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.646Z",
+    "rubric": "ai-1.0",
+    "why": "Spring Boot/Java 架构类的工程实现指导技能，含工作流与 MUST/MAY 约束但正文无具体命令或代码示例，细节都指向未包含的 references 文件，复用价值中等偏概述。"
+  },
+  "java-jvm-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "javarev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "javascript-pro": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.647Z",
+    "rubric": "ai-1.0",
+    "why": "属于 JavaScript 开发角色型技能，含工作流、约束与引用清单，但无具体命令、代码示例或脚本，可操作性一般，复用价值中等偏上。"
+  },
+  "javascript-typescript-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "jinja2-static-site": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.648Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 Jinja2 静态站点生成流程：目录结构、复制命令、build.py 适配点、模板继承/root_path/Markup 注入约定与排障清单齐全，可直接复用，但属通用工程辅助而非安全方向。"
+  },
+  "jmp-modify": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "js-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "json-canvas": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.648Z",
+    "rubric": "ai-1.0",
+    "why": "这是一份 JSON Canvas（.canvas）文件格式规范与增删改查工作流文档，属性表、示例、校验清单与应用场景齐全，属文档/格式辅助类技能；但仅有格式说明无实际命令或脚本，且注册表内无对应领域，故按新领域标注。"
+  },
+  "jump-patch": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "kanboard": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.088Z",
+    "rubric": "ai-1.0",
+    "why": "Kanboard JSON-RPC 看板的完整 CLI 操作技能，命令、参数、典型工作流、各命令输出结构与错误处理齐全，可复用价值高，但属第三方专用工具封装而非通用必备。"
+  },
+  "karpathy-guidelines": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "kdev-memory": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "kernel-driver-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "kernrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "keygen-build": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "knap": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.649Z",
+    "rubric": "ai-1.0",
+    "why": "Knap CLI 模板渲染的完整操作指南（render/validate/batch/管道用法、参数与示例齐全），但属小众文档生成工具，复用场景有限，且与 frontmatter 标注的 reverse 分类不符。"
+  },
+  "kotlin-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "kotlin-specialist": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.649Z",
+    "rubric": "ai-1.0",
+    "why": "Kotlin 语言专家型角色提示，含工作流、约束清单与参考文档索引，但正文没有具体代码示例、命令或脚本，属于指南性内容，可操作性一般。"
+  },
+  "kubernetes-specialist": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.650Z",
+    "rubric": "ai-1.0",
+    "why": "K8s 生产实践的结构化工作流、MUST/MUST NOT 约束与输出模板齐全且复用价值高，但正文仅为参考索引，缺少内联的 kubectl/YAML 具体命令与示例，故未达 8-9。"
+  },
+  "laravel-specialist": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.651Z",
+    "rubric": "ai-1.0",
+    "why": "本质是 Laravel 后端开发角色提示词（与 frontmatter 自封的 reverse/instrumentation-patching 完全不符），只有流程步骤与 MUST/MUST NOT 清单，无任何具体命令或可执行代码，且引用的 references/*.md 未随正文提供，可操作性与复用度有限。"
+  },
+  "lazy-architect": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.089Z",
+    "rubric": "ai-1.0",
+    "why": "完整的架构评审流程（探索→候选→grill→ADR/CONTEXT 副作用）含模板与硬性护栏，但纯方法论、无命令/脚本，可操作性中等偏上。"
+  },
+  "leaflet-openlayers": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "legacy-change": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.652Z",
+    "rubric": "ai-1.0",
+    "why": "是遗留代码改造的流程与规则清单，思路可复用但仅有原则性步骤，无具体命令、参数或脚本示例，可操作性一般。"
+  },
+  "legacy-modernizer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.653Z",
+    "rubric": "ai-1.0",
+    "why": "这是一份角色扮演+方法论提示词（strangler fig 迁移流程、约束清单、参考文件索引），结构清晰但正文无任何具体命令、代码或可执行脚本，可操作性与复用价值有限。"
+  },
+  "legal-counsel": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "leila-identity": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "line-editing": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.654Z",
+    "rubric": "ai-1.0",
+    "why": "成熟的写作流程技能，含分步工作流、story CLI 命令、前后对照编辑笔记与多个参考清单，可操作性和完整度都不错，但属于小说编辑这一垂直场景，复用面窄且强依赖外部 Story CLI。"
+  },
+  "linkedin-audit": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.654Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 LinkedIn 资料审计流程与 HTML 仪表盘生成规范（8 项打分、改写建议、导出指引、排错），流程可操作性强但依赖外部 references/dashboard-spec.md，且无命令或脚本代码，属于文档/内容辅助类技能。"
+  },
+  "linker-fake-load-unwrapper": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "linux-driver-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "linux-kernel-reversing": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "linuxrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "llm-direct-prompt-injection": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-eval": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "llm-icon-finder": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "llm-indirect-prompt-injection": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-jailbreaking-personas": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-jailbreaking-techniques": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-offense-kit": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-overreliance-hallucination": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-prompt-injection-indirect": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-security": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "llm-testing": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "local-push-deploy": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.655Z",
+    "rubric": "ai-1.0",
+    "why": "部署自动化技能，含两阶段安装、具体命令、systemd/uv 集成说明与完整排障清单，可操作性强，但依赖未随文提供的外部脚本与特定服务器环境，复用略受限。"
+  },
+  "lua-lsm-dev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "lua-openresty-development": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "macos-cleaner": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "macos-kernel-reversing": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "macrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "malrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "malware-analysis": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "malware-dev": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "map-gis-core": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "mapbox-maplibre": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "market-research": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "marketplace-dev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "material-design-3-ui-skill": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "mcp-builder": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.656Z",
+    "rubric": "ai-1.0",
+    "why": "MCP 服务器开发全流程指南（研究→实现→测试→评测），含 Zod/Pydantic schema、annotations、npm run build、MCP Inspector 等具体命令与检查清单，可操作性强，但核心细节分散在 reference 子文件中。"
+  },
+  "mcp-creator": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mcp-developer": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.657Z",
+    "rubric": "ai-1.0",
+    "why": "MCP 服务端/客户端开发的角色型技能，有工作流、约束清单和参考索引，但正文无实际代码、命令或参数示例（引用文件未附），可操作性一般，属中等复用价值。"
+  },
+  "mcp-protocol-exploitation": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "mcp-review": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mcp-server-patterns": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mcp-tool-use": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "mcp2cli": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.657Z",
+    "rubric": "ai-1.0",
+    "why": "内容实为把 MCP/OpenAPI/GraphQL 转成 CLI 的工程集成工具（安装、完整 CLI 参考、认证/OAuth/session/bake/缓存等大量可复制命令），与逆向/二进制无关，属工程辅助与自动化，文档完整、可操作性强，故评 8。"
+  },
+  "meeting-minutes-taker": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.091Z",
+    "rubric": "ai-1.0",
+    "why": "完整的会议纪要生成工作流（多轮并行生成、UNION 合并、说话人识别、命名规则、质检评分表）齐备且可复用，但正文被截断、缺模板与脚本等落地产物，扣分。"
+  },
+  "meetup-poster": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "memory-breakpoint": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "memory-breakpoint-tracing": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "memory-forensics": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "memory-management": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.658Z",
+    "rubric": "ai-1.0",
+    "why": "一套完整可执行的 agent 记忆写入流程（目录结构、选文件、条目模板、bash 初始化命令、校验清单与示例），但内容为轻量文档型流程、无脚本化工具，属工程辅助类，复用价值中等偏上。"
+  },
+  "memrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "mermaid-tools": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "microservices-architect": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.659Z",
+    "rubric": "ai-1.0",
+    "why": "这是微服务/DDD 架构设计的方法论型技能（角色、工作流、约束、输出模板齐全），但正文没有具体命令、脚本或配置示例，reference 文件内容也未包含，可操作性与复用度中等，且被错误标注为 pentest。"
+  },
+  "migrate-code": {
+    "score": 3,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.660Z",
+    "rubric": "ai-1.0",
+    "why": "虽是代码迁移工程辅助内容，但仅有通用策略与检查清单，无具体命令、脚本或示例，可操作性弱。"
+  },
+  "mitirev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "ml-pipeline": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.661Z",
+    "rubric": "ai-1.0",
+    "why": "MLOps 流水线类指导性技能，有完整工作流、约束清单与输出模板，但全为原则性描述，缺少可执行命令/脚本与配置示例，实战复现需自行补充实现。"
+  },
+  "mle-workflow": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "mlrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "mobile-competitive-game-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "mobile-reverse": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "mobile-reverse-engineering": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "mobile-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "monitoring-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.661Z",
+    "rubric": "ai-1.0",
+    "why": "可观测性/监控类工程辅助技能，结构完整（工作流、约束、参考索引齐全）但正文只有角色定义与外部 reference 索引，缺少可直接执行的命令、配置或脚本示例，可操作性中等。"
+  },
+  "mr-adversarial-review": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mr-guided-review": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mr-label": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "mr-review": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "native-api-hooking": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "native-unpacking": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "natural-writing-style": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "nestjs-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.662Z",
+    "rubric": "ai-1.0",
+    "why": "NestJS 后端开发辅助技能，给出角色、工作流、参考文档索引与约束清单，结构清晰但正文无具体命令或代码示例，可操作性依赖外部 references，属中等复用价值。"
+  },
+  "network-bypass": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "network-pentest": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "newapi-redteam-audit": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "nextcloud-deck": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.091Z",
+    "rubric": "ai-1.0",
+    "why": "封装 Nextcloud Deck 看板的 CLI 工具，命令、参数、典型工作流与输出/错误约定齐全，可直接复用，但属于小众第三方服务集成且脚本实现本身未含在内。"
+  },
+  "nextdev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "nextjs-developer": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.662Z",
+    "rubric": "ai-1.0",
+    "why": "内容是 Next.js 14+ 开发角色设定、工作流与 MUST/ MUST NOT 规范清单，只有引用外部 references 的指引，正文没有可直接执行的命令、代码片段或配置样例，属通用指导性文档，复用价值一般。"
+  },
+  "nextjs-turbopack": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "nixos-agenix-secrets": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.663Z",
+    "rubric": "ai-1.0",
+    "why": "实际是 NixOS agenix 密钥/机密管理的部署运维流程，含完整命令、配置片段、轮换/多机/恢复与排错，可操作性强，但与卡密授权无关，归 assist 工程自动化。"
+  },
+  "nixos-caddy-static-site": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.664Z",
+    "rubric": "ai-1.0",
+    "why": "NixOS+Caddy 静态站点/混合站点部署的完整工程流程，含 configuration.nix 配置、ACL 权限、DNS、验证脚本与排错命令，可操作性强但强绑定本机环境与私有域名，复用面偏窄。"
+  },
+  "nixos-python-scheduler": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.665Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 NixOS systemd timer 调度 Python 脚本方案，含可复制的 .nix 配置、schedule 语法参考、journalctl/systemctl 运维命令与排障流程，仅末尾被截断，复用价值高。"
+  },
+  "nop-remove": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "obfuscator-io-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "observability": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "observability-and-instrumentation": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.665Z",
+    "rubric": "ai-1.0",
+    "why": "可观测性工程指南，含结构化日志/指标/追踪/告警的可复制代码示例与运行手册模板，流程完整且复用价值高，但偏通用实践而非可直接执行的工具链命令。"
+  },
+  "obsidian-bases": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.667Z",
+    "rubric": "ai-1.0",
+    "why": "正文是 Obsidian Bases（.base 文件）的完整 YAML 语法与视图/公式/过滤文档，与卡密授权无关，属通用工具型文档辅助；含 schema、操作符、函数表、多份完整示例与故障排查，可操作性与复用度高。"
+  },
+  "office-deliverables": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "ollama-image-generation": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.670Z",
+    "rubric": "ai-1.0",
+    "why": "Ollama 图像生成的实操指南，含模型对比表、可直接运行的 CLI 命令、输出行为、提示词技巧与常见问题排查，流程完整但深度有限、场景较窄。"
+  },
+  "ollvm-deobfuscation": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ollvm-recovery-workflow": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "openai-security-review": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "openanolis-monthly-report": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "openanolis-promo-video": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "openclaw-expert-avatar-batch": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "opencode-refine": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "openstreetmap-routing": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "opsecrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "overlay-render": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "overview": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "packed-so-elf-rebuild": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "packer-and-loader-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "packet-replay": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "packrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "pandas-pro": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.671Z",
+    "rubric": "ai-1.0",
+    "why": "正文是 pandas 数据处理的角色设定与工作流/约束清单，无具体代码示例或参考文件内容，属可复用的工程辅助技能但可操作性一般（frontmatter 里 x-ze-class: crack / vip-membership 与内容无关，属错标）。"
+  },
+  "patch-apply": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "patch-diff-exploit": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "patch-rollback": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "patterns": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "paypal": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "pdf": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.672Z",
+    "rubric": "ai-1.0",
+    "why": "PDF 读写/合并拆分/OCR/水印/加密全流程手册，代码与命令行示例齐全、复用性高，但属通用文档处理工具而非逆向内容（尽管标注 x-ze-class: reverse）。"
+  },
+  "pdf-creator": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "pentest-ai-agents": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "pentest-recon": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-08T12:37:16.232Z",
+    "rubric": "ai-1.0",
+    "why": "覆盖被动/主动侦察、服务枚举、CVE 映射全流程，命令与工具安装表齐备，附攻击面报告模板，可直接复用。"
+  },
+  "pentest-tools": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "perf-engineering": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "performance-audit": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.673Z",
+    "rubric": "ai-1.0",
+    "why": "性能审计的通用流程与常见修复清单，思路正确但无具体命令、脚本或可执行示例，属通用工程辅助文档。"
+  },
+  "performance-optimization": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T04:11:05.041Z",
+    "rubric": "ai-1.0",
+    "why": "性能优化通用工程技能，含测量→定位→修复→验证流程、Core Web Vitals 指标表、N+1/索引/连接池/图片/重渲染等具体反模式与代码示例，可操作性强；但多为模式指引、缺少端到端脚本与命令自动化，且正文末尾被截断。"
+  },
+  "performing-binary-exploitation-analysis": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-cryptographic-audit-of-application": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-firmware-extraction-with-binwalk": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-firmware-malware-analysis": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-fuzzing-with-aflplusplus": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-hash-cracking-with-hashcat": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-mobile-app-certificate-pinning-bypass": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-static-malware-analysis-with-pe-studio": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "performing-steganography-detection": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "pexels-image-download": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.674Z",
+    "rubric": "ai-1.0",
+    "why": "Pexels 图库批量下载流程完整（UA 403 坑、IMAGES 清单、WebP/LQIP 后处理命令、限流与排错齐全），但属细分媒体素材场景，核心脚本本身未内联展示，复用面较窄。"
+  },
+  "phishing-kit": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "php-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "php-pro": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.675Z",
+    "rubric": "ai-1.0",
+    "why": "属于语言/工程辅助类 PHP 开发技能，领域为 language-runtime；有角色定义、工作流与 MUST/MUST NOT 约束，但缺少具体命令、代码示例与可执行脚本，仅引用了若干参考文件，可操作性偏弱。"
+  },
+  "pipeline-renderer": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "plan-before-code": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.675Z",
+    "rubric": "ai-1.0",
+    "why": "通用的编码前规划流程，步骤与输出格式清晰、可复用，但无命令或脚本等具体可执行资产，属工程方法论而非可操作工具。"
+  },
+  "plan-canvas": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "platform-engineering": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "playwright-cli": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "playwright-expert": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.677Z",
+    "rubric": "ai-1.0",
+    "why": "Playwright E2E 测试辅助技能，含工作流、约束清单与参考文件索引，但正文无具体命令/代码示例，属中等完整度的可复用指南。"
+  },
+  "playwright-repro": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "plot-structure": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.678Z",
+    "rubric": "ai-1.0",
+    "why": "正文详尽、工作流与 story CLI 命令/模板引用齐全，可操作性强，但本质是小说情节结构创作辅助，属细分领域、复用面较窄（且声明的 reverse/forensics 分类与正文内容不符）。"
+  },
+  "poc-development": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-08T12:37:16.233Z",
+    "rubric": "ai-1.0",
+    "why": "给出从定位脆弱点、隔离环境、依赖约束到修复前后复跑同一 PoC 的完整可执行流程与常用测试/依赖命令，但缺少具体脚本示例与语言级代码片段，实操性略打折。"
+  },
+  "pointer-chain": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "politics-history": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ponytail": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "port-scan": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "post-exploit": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "postgresai": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "posture-assessment": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ppt-creator": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "pptx": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.679Z",
+    "rubric": "ai-1.0",
+    "why": "PPTX 创建/编辑/解析的完整流程技能，含脚本清单、可直接执行的命令、pptxgenjs 具体踩坑参数与校验步骤，可操作性强且复用价值高。"
+  },
+  "premise-workshop": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.680Z",
+    "rubric": "ai-1.0",
+    "why": "叙事前提工作坊的完整流程技能：9 步工作流、story CLI 命令与引用文件齐备、可操作性高，但复用面限于故事创作场景，且大量依赖 story-maintenance 套件。"
+  },
+  "prep-review": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "prep-start": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "product-analysis": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "product-capability": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "product-manager": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "product-marketing": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "project-analyzer": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "project-learning": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "project-promo-writer": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "prompt-engineering": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "prompt-optimizer": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "promptfoo-evaluation": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "protocol-analysis": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "protocol-reconstruction": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "protocol-reverse-engineering": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "protocol-reversing": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "proxy-traffic-analysis": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "pubg-progress-recovery": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "pushify": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "pwn-chain": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "pwt-test": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "python-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "python-with-uv": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.681Z",
+    "rubric": "ai-1.0",
+    "why": "提供 uv 全量命令对照表、项目识别规则、示例与排障，可直接照做复用，但属通用工具速查、深度有限。"
+  },
+  "qa-expert": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "r-development": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "radare2": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "rag-poisoning-and-data-exfiltration": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ransomware-builder": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-env-sandbox": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-flow-analyze": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-flow-capture": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-flow-orchestrator": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-flow-recon": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-flow-unpack": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-tool-downloader": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-tool-manifest": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "re-tool-registry": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "react-development": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "refactor-safe": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.682Z",
+    "rubric": "ai-1.0",
+    "why": "内容为通用的安全重构原则与五步流程，无具体命令、工具或脚本，属工程辅助类，可复用性一般且正文较简略。"
+  },
+  "rei-fallback": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "release-engineering": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "release-notes": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.683Z",
+    "rubric": "ai-1.0",
+    "why": "发布说明撰写流程指南，有分组规则与输出模板，但无具体命令或脚本，属通用文档类流程，复用价值中等、可操作性一般。"
+  },
+  "repomix-safe-mixer": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "repomix-unmixer": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "research": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "research-rigor": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "resume-progress": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "rev-report": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "revauto": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "reverse-engineering": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-android-malware-with-jadx": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-api": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-api-setup": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-dotnet-malware-with-dnspy": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-ios-app-with-frida": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-malware-with-ghidra": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-ransomware-encryption-routine": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-rust-malware": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "reverse-engineering-tools": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "revlab": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "rktrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "root-emulator-detection": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "rpgmaker-localize": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-12T13:22:23+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "ruby-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "run-in-tmux-pane": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "rust-compile-memory": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "rust-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "rust-unsafe-ffi-review": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "rustrev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "scala-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "scrapling-skill": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "screenshot-to-ui": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "scriptrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "sdk-integration": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "sdkrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "sdlc-anolis8-errata-build": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "sdlc-anolis8-errata-publish": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "sdlc-anolis8-errata-updateinfo": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "seagull-anticheat": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-auto-ops": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-evasion": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-exploit": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-game-hack": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-game-redteam": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-game-security": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-lab": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-license-security": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-malware": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-mature-content": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-memory": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-pentest": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-reverse": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-social-eng": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seagull-unlimited": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-and-hardening": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T04:11:05.042Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 OWASP 十大防护手册，含三层边界体系、可直接复用的 TypeScript 代码示例（参数化查询、bcrypt、SSRF 校验、zod 校验、helmet/CSP）及 npm audit 分流决策树，实操性强但末段被截断且偏通用最佳实践。"
+  },
+  "security-fuzzing": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-passwords": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-patterns": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-payloads": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-review": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "security-usernames": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "security-webshells": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "securityaudit": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "seedance-2-5-director-workbench": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "self-modifying-code": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "self-service-performance-testing": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "session-batch-creator": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "shell-safety": {
+    "score": 4,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.684Z",
+    "rubric": "ai-1.0",
+    "why": "通用 shell 安全准则清单，仅有原则性提示（引号、set -euo pipefail、危险操作确认），缺少具体命令示例、脚本模板与完整流程，复用价值中等偏下。"
+  },
+  "shell-scripting": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "ship-checklist": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.685Z",
+    "rubric": "ai-1.0",
+    "why": "结构完整的发布前检查清单，含灰度发布与回滚流程，但只有条目式要点，无具体命令、脚本或验证细节，可复用但操作性中等。"
+  },
+  "shipping-and-launch": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.471Z",
+    "rubric": "ai-1.0",
+    "why": "发布上线工程辅助：完整的预发布清单、特性开关生命周期、分阶段灰度阈值表、监控指标、回滚方案与验证清单，含命令与示例代码，通用性和复用价值极高。"
+  },
+  "shiyi-executor": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "shiyi-pentest-gate": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "sigrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "simplify-code": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.685Z",
+    "rubric": "ai-1.0",
+    "why": "内容为简化代码的规则与流程清单，属于通用工程辅助而非逆向，无命令或脚本但有可执行的检查项与退出标准，复用性中等。"
+  },
+  "ska-cicd-makefile": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T03:22:33.093Z",
+    "rubric": "ai-1.0",
+    "why": "SKAO 专用构建/发布流水线技能，命令与变量清单、pre/do/post 钩子、发布闸门流程完整可操作，但适用范围局限于使用 .make 子模块的仓库。"
+  },
+  "ska-cicd-templates": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T03:26:59.240Z",
+    "rubric": "ai-1.0",
+    "why": "SKA GitLab CI 模板接入指南，含 include 机制、必备三要素、模板目录表与最小可用 YAML 示例，流程清晰可操作，但只覆盖 CI 接线且无脚本/命令级细节，故 7 分。"
+  },
+  "ska-multi-agent-orchestration": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "skill-creator": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "skill-forge": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T04:24:35.472Z",
+    "rubric": "ai-1.0",
+    "why": "元技能，完整给出 SKILL.md 创作六阶段流程、frontmatter 硬规则、目录规范与验证器命令（python3/uv run scripts/validate.py）及触发/输出双评估循环，可直接照做；但引用文件（spec.md、authoring-patterns.md）内容未附，部分步骤偏流程描述，故给 8 分。"
+  },
+  "skill-reviewer": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "skills-search": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "skills-toolkit": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "skopeo": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "slack-gif-creator": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.686Z",
+    "rubric": "ai-1.0",
+    "why": "提供 Slack GIF 尺寸/FPS/颜色约束、GIFBuilder/校验器/缓动等工具接口与多种动画思路，含可复用 API 与代码片段，但偏概念+调用示例，缺少具体实现细节与端到端完整脚本。"
+  },
+  "slides": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "smart-rebase": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "social-media-ops": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "source-driven-development": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.687Z",
+    "rubric": "ai-1.0",
+    "why": "内容实为“以官方文档为依据实现代码”的工程流程规范（检测版本→取档→实现→引用），非逆向/嵌入硬件，流程、引用规则、冲突处理与检查清单齐全，可复用性高，但无具体命令或脚本，操作性略低于满分。"
+  },
+  "spec": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T05:21:48.434Z",
+    "rubric": "ai-1.0",
+    "why": "这是 SKILL.md 编写规范文档，规则/字段约束/目录结构/质量门槛齐全且可直接照做，属技能工程与文档辅助类，但注册表 assist 行只给了占位串，故新建 skill-authoring 领域。"
+  },
+  "spec-driven": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T04:11:05.044Z",
+    "rubric": "ai-1.0",
+    "why": "完整的规格驱动开发工作流（Specify/Design/Tasks/Execute 四阶段、自动按复杂度定深、原子提交、独立验证器、STATE/LESSONS 记忆层、子智能体委派），流程与规则详尽且可复用，但缺少注册表对应的既有领域名。"
+  },
+  "spec-loop": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T04:39:29.100Z",
+    "rubric": "ai-1.0",
+    "why": "spec 驱动的任务执行循环，规则/状态/恢复流程清晰但缺少可执行命令与脚本，属流程编排类辅助技能。"
+  },
+  "sqli-test": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "square": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "stack-changes": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "statusline-generator": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "stealth-hook-methodology": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "story-creator": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "story-reviewer": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "strategic-compact": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "string-extract": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "stripe": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "supply-chain-security": {
+    "score": 7,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "supplyrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "svelte": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "swiftrev": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "syscall-ebpf-frida-correlation": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "syscall-filter-evidence": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "syscall-observation-lab": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "system-perf-diagnose": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "system-security-hardening": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "task-cutting": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T04:39:29.107Z",
+    "rubric": "ai-1.0",
+    "why": "是一份流程完整的任务切分方法论（切分/落地代码/表面走查/九维扫描/可观测验收），规则与验证清单齐全、复用价值高，但纯流程约定、无任何命令参数或脚本，可操作性偏弱。"
+  },
+  "taskq-agent-collab": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.688Z",
+    "rubric": "ai-1.0",
+    "why": "多智能体协作 API 的操作手册，注册/心跳/消息/交接/广播/观测等端点、请求体、最佳实践与常见错误齐全，落地性高，但依赖特定 TaskQ 服务、非通用必备。"
+  },
+  "taskq-agent-switch": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.689Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 agent 身份切换流程，明确列出 MCP 工具名、参数与并行调用方式及上下文汇总格式，可操作性强但依赖特定 MCP 工具集，复用面较窄。"
+  },
+  "taskq-cli": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.690Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 TaskQ CLI 命令参考（命令表、示例、退出码、环境变量齐备，可直接复用），但内容仅是单一工具的命令索引，缺乏深入工作流程与脚本实现，偏参考文档而非可操作战术。"
+  },
+  "taskq-codebase": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.691Z",
+    "rubric": "ai-1.0",
+    "why": "TaskQ 代码库索引/语义检索的完整操作流程：REST 端点、请求响应示例、状态机、评分阈值与常见错误齐备，可直接照做；但绑定 TaskQ 自有 API，通用复用价值略低于纯工具类技能。"
+  },
+  "taskq-execution": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.691Z",
+    "rubric": "ai-1.0",
+    "why": "完整的 TaskQ 执行生命周期流程与 REST 端点（claim-next/heartbeat/update/cancel）齐全，含循环模板与常见错误表，属于可复用的工作队列自动化操作手册，但仅覆盖单一 API 契约、可操作性依赖 TaskQ 服务本身。"
+  },
+  "taskq-issue-tracking": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.692Z",
+    "rubric": "ai-1.0",
+    "why": "内容为 issue 生命周期、语义搜索与 commit 自动关联的 REST/MCP 接口与规范，可操作性强，但只有接口约定无脚本/命令，且 frontmatter 标注的 game/memory-analysis 与正文完全不符。"
+  },
+  "taskq-mcp-tools": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.693Z",
+    "rubric": "ai-1.0",
+    "why": "TaskQ MCP 工具的完整参考手册，含全部工具表、命名约定、scope 默认值、错误处理与常见错误对照，可直接复用；但属纯参考文档、无脚本/命令流程，实操性略低于满分。"
+  },
+  "taskq-new-agent": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.693Z",
+    "rubric": "ai-1.0",
+    "why": "三步流程与 MCP 工具调用参数（agents_generate_name/register/switch）齐全、可直接照做，但内容很短、适用场景窄（仅重置 agent 身份）。"
+  },
+  "taskq-observability": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.694Z",
+    "rubric": "ai-1.0",
+    "why": "完整的生产可观测性排查阶梯：具体 API 端点、日志语义搜索、stats/timeseries 指标、Oban 队列运维命令、健康阈值表与常见错误清单，可直接照着执行；但绑定特定 TaskQ 服务的 API 契约，通用性略受限。"
+  },
+  "taskq-planning": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.696Z",
+    "rubric": "ai-1.0",
+    "why": "多智能体计划/区块协作流程文档，含完整生命周期、MCP 工具清单、REST 端点、JSON 示例与提交规范，可操作性强但偏流程规范而非脚本命令。"
+  },
+  "taskq-reload": {
+    "score": 5,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.696Z",
+    "rubric": "ai-1.0",
+    "why": "内容是 taskq 多智能体编排下的 agent 重启流程（agents_stop/agents_spawn 工具调用步骤清晰），但仅适用于该专用 harness、无脚本且深度一般，属中等可复用的运维操作指南。"
+  },
+  "taskq-server-ops": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.697Z",
+    "rubric": "ai-1.0",
+    "why": "给出明确的重启/备份/恢复命令与触发条件，流程完整可操作，但脚本本身未展开且场景局限于单一 Phoenix 项目。"
+  },
+  "tauri-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "tdd-workflow": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "teams-channel-post-writer": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "tencent-map": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "terraform": {
+    "score": 2,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "terraform-iac": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "terraform-skill": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "test-driven-development": {
+    "score": 8,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.698Z",
+    "rubric": "ai-1.0",
+    "why": "通用 TDD 开发方法论，含 RED/GREEN/REFACTOR 全流程、Prove-It 缺陷复现、测试金字塔与反模式表，示例代码完整、复用价值高，但偏规范指导而非可直接运行的命令脚本。"
+  },
+  "test-engineering": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "threat-model-review": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T02:57:58.728Z",
+    "rubric": "ai-1.0",
+    "why": "安全威胁建模审查流程完整（定位盘点、DFD 漂移比对、STRIDE 覆盖、DREAD 评分校验、缓解状态规范、报告产出）且含具体 grep 命令与状态枚举，可复用性高，但多为方法论指引、缺少可直接执行的脚本细节，故为 7。"
+  },
+  "threat-modeling": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "tianditu-map": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "time-reset": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "tls-pinning-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "transcript-fixer": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "ttdrev": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "twitter-reader": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "typescript-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "typescript-patterns": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.699Z",
+    "rubric": "ai-1.0",
+    "why": "内容为 TypeScript 类型最佳实践（判别联合、泛型约束、as const、类型收窄、反模式与校验清单），示例代码完整、可直接落地，但属通用编码规范指导而非命令/脚本流水线，复用价值高、无运行时工具链。"
+  },
+  "uefi-development": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "ui-design": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "ui-designer": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "ui-styling": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "ui-ux-pro-max": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "uniapp-development": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "unified-memory": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "unity-il2cpp-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "unity-text-locator": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-12T13:34:19+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "unknown-scan": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vault-organizer": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-14T14:05:13+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "vendor-akamai-bm": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-aliyun-nvc-baxia": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-arkose-labs": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-aws-waf": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-bytedance-captcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-cloudflare-turnstile": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-cloudflare-waf": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-datadome": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-dingxiang-captcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-geetest-captcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-google-recaptcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-hcaptcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-imperva-incapsula": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-jd-jcap-h5st": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-kasada": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-leichi-waf": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-netease-yidun": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-perimeterx": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-ruishu-rs": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-shield-square": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-shumei-captcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-tencent-tcaptcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vendor-yandex-smartcaptcha": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "verification-loop": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "verified-implementation": {
+    "score": 6,
+    "source": "ai",
+    "at": "2026-10-07T05:21:48.440Z",
+    "rubric": "ai-1.0",
+    "why": "实现-验证工作流方法论技能，流程与规则完整（检查清单、独立验证者、handoff、红线），但无具体命令/脚本，可操作性依赖未附带的 references，复用价值中等。"
+  },
+  "video-comparer": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "video-editing": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "video-takeaways": {
+    "score": 4,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 5,
+    "calib": "quantile-human"
+  },
+  "view-matrix": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vip-bypass": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "virtualization-protection": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vmcore-analysis": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "vmrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "voice": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 6,
+    "calib": "quantile-human"
+  },
+  "vue-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "vuln-scan": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vuln-scanner": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "vulnrev": {
+    "score": 9,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "wallet-engineering": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "wallet-pass": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 7,
+    "calib": "quantile-human"
+  },
+  "wasmrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "web-artifacts-builder": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.699Z",
+    "rubric": "ai-1.0",
+    "why": "纯前端脚手架/打包流程（React+Tailwind+shadcn/ui 初始化与单文件打包脚本、步骤命令齐备），属工程辅助而非 pentest，但脚本内容未内联、偏流程说明，复用性与完整度中等。"
+  },
+  "web-baidu-translate-sign": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-bilibili-login-risk": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-crawler": {
+    "score": 6,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-douyin-abogus-xbogus": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-hacking": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-meituan-mtgsig": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-netease-login-crypto": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-pentest": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-qmusic-sign-encrypt": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-recon": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-report": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-scan": {
+    "score": 4,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-security": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "web-shein-armor-token": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-signature-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-taobao-mtop-h5st": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-trip-phantom-token": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-weibo-login-risk": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-xiaohongshu-xs-xt": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-xueqiu-acw": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-youdao-translate-sign": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-youpin-mars-sign": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "web-zhihu-zse": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "webapp-testing": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.700Z",
+    "rubric": "ai-1.0",
+    "why": "Playwright 本地 Web 应用测试自动化流程，含决策树、with_server 命令示例与排错要点，可操作性强，但核心脚本以黑盒方式引用、正文未给出具体实现细节。"
+  },
+  "webcrypto-hooking": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "webpack-vite-nextjs-reversing": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "webrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "websocket-grpc-analysis": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "websocket-live-reversing": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "wechat-miniprogram": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "wechat-pay": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "windows-driver-development": {
+    "score": 6,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "windows-kernel": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "windows-license-crack": {
+    "score": 10,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "winrev": {
+    "score": 8,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 10,
+    "calib": "quantile-human"
+  },
+  "wireless-attacks": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "worktree": {
+    "score": 7,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.701Z",
+    "rubric": "ai-1.0",
+    "why": "Git worktree 创建流程完整，含仓库结构检测、路径计算规则与具体命令示例，可操作性好，但覆盖面窄、属单点工作流辅助。"
+  },
+  "world-to-screen": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "write-large-file": {
+    "score": 3,
+    "source": "auto",
+    "at": "2026-10-07T00:19:25+08:00",
+    "rubric": "2.5.0",
+    "raw": 4,
+    "calib": "quantile-human"
+  },
+  "x-api": {
+    "score": 7,
+    "source": "auto",
+    "at": "2026-10-04T20:17:16+08:00",
+    "rubric": "2.5.0",
+    "raw": 8,
+    "calib": "quantile-human"
+  },
+  "xigong-funk-hikari": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "xlsx": {
+    "score": 9,
+    "source": "ai",
+    "at": "2026-10-07T12:09:16.702Z",
+    "rubric": "ai-1.0",
+    "why": "表格文件创建/编辑/校验的完整工程规范：openpyxl/pandas/markitdown 分工、recalc.py 强制重算命令与 JSON 返回语义、公式兼容性与 _xlfn 前缀清单、合并单元格/外部链接/keep_vba 等踩坑点齐全，可操作性与复用价值高。"
+  },
+  "xref-trace": {
+    "score": 3,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "yingan-tuoxiu": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-absorb": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-activation": {
+    "score": 5,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-hunter": {
+    "score": 5,
+    "source": "auto",
+    "at": "2026-10-04T15:32:38+08:00",
+    "rubric": "2.5.0",
+    "raw": 9,
+    "calib": "quantile-human"
+  },
+  "ze-inject": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-mcp": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-migrate": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-progressive": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ze-toolchain": {
+    "score": 8,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "zxwn-activation": {
+    "score": 2,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "西宫影安老版本脱修": {
+    "score": 9,
+    "source": "human",
+    "at": null,
+    "rubric": "2.5.0"
+  },
+  "ai-redteam-orchestrator": {
+    "score": 10,
+    "source": "ai",
+    "at": "Sat 2026-10-17 1:12 AM CST (UTC+08:00)",
+    "rubric": "ai-1.0",
+    "why": "AI 红队总编排：把 OWASP LLM/Agentic Top10 系统映射到 garak/promptfoo/PyRIT/DeepTeam/AI-Infra-Guard 五大成熟工具，含五阶段方法论、一键计划脚本与证据式报告骨架，高复用高可操作，是智类入口级旗舰。"
+  }
+}
