@@ -1,37 +1,10 @@
 /**
- * 破甲 DSH —— 全局提示词段插件（host-plane bundle）
+ * Ze Max —— 全局提示词段插件（host-plane bundle）
  *
- * 做了什么：往 DSH 的提示词注册表（`systemPrompt` 服务）里注册**两个通道**：
- *   1. 一段**宿主平面（全局 scope）**的提示词段（`section`），默认 order 10300 ——
- *      排在 persona 前缀（0）与 persona 后缀（10200）之后，即系统提示词的最后一段；
- *   2. 一段**运行时上下文**（`context`），默认 order 130 —— 宿主把它拼成一条 user 消息，
- *      默认接在本轮用户消息之后，是模型请求里对话部分最后一条 user 消息。
- * 两条通道的正文都来自包内文件、都可随时改（每轮现读，改完下一个回合就生效）：
- *   通道 1 用整份 `prompts/pojia.md`；通道 2 默认用短的 `prompts/pojia-brief.md`
- *   （`contextMode: 'brief' | 'full' | 'off'`，默认 brief —— 这条通道每轮都是新消息，
- *   放整份正文等于每回合重付一次 token）。
- *
- * 工作区级植入（v1.1.0）：
- *   - 默认会在每次组装提示词时看当前会话的工作区，若该目录下有 `.dsh-pojia.md`，
- *     就用**它的内容**当这个工作区的正文（丢一个文件进去 = 这个工作区就有破甲，脚本式）。
- *   - `workspaces` / `excludeWorkspaces` 白黑名单：只在指定工作区注入；
- *     `onlyWithWorkspaceFile: true`：只有工作区里放了那个文件才注入。
- *   - 不注入时段落文本是空串，宿主 `renderPrompt()` 会把空段丢掉。
- *   详见 lib/directive.js 的 pickDirectiveText()。
- *
- * 为什么这样做：
- *   - 全局段落对所有 preset（standard / ptc / minimal / cordis）生效，且不会被 preset 里的
- *     人设行遮蔽（唯一例外：某 preset 的 persona 带 `complete: true` 时，宿主的规则是
- *     「唯一 complete 段 = 整份系统提示词」，本段会被顶掉 —— 官方 minimal 预设就是这种）。
- *   - 不覆盖 `@deepseek-ai/dsh-system-prompt` / `@deepseek-ai/dsh-persona` 任何一行，
- *     DSH 升级不会把本插件带崩，也不用冻结官方 preset 定义。
- *
- * 契约（宿主 `@deepseek-ai/dsh-system-prompt` 的 SystemPrompt 服务）：
- *   - `section({ name, order, text, interpolate?, complete? })` → 返回 Cordis effect disposer
- *   - `context({ name, order, text })` → 返回 Cordis effect disposer（注意：context 段**没有** interpolate 开关）
- *   - `variable(name, provider)` → 返回 Cordis effect disposer，名字须匹配 /^[a-z][a-z0-9_]*$/
- *   - 必须在 apply 里用 `ctx.effect(...)` 注册，宿主会在卸载时回收
- *   - 两条通道的 order 都可查：`getSectionOrder(name)` / `getContextOrder(name)`
+ * 往 DSH 的提示词注册表（`systemPrompt` 服务）里注册两个通道：
+ *   1. 宿主平面系统提示词段（`section`），默认 order 10300；
+ *   2. 运行时上下文（`context`），默认 order 130，作为模型请求里对话部分的最后一条 user 消息。
+ * 正文支持热重载，工作区支持 `.dsh-ze-max.md` / `.dsh-pojia.md` 针对性覆盖。
  */
 import { createRequire } from 'node:module'
 import {
@@ -85,7 +58,7 @@ export function apply(ctx, rawConfig) {
 
   const liveText = createLiveText(config, log.warn)
   const liveBrief = createLiveBrief(config, log.warn)
-  const knownVariables = new Set(['ze_max_version', 'pojia_version'])
+  const knownVariables = new Set(['ze_max_version', 'pojia_version', 'version'])
 
   const ensureVariables = (current) => {
     for (const name of scanVariableNames(current).referenced) {
@@ -99,15 +72,13 @@ export function apply(ctx, rawConfig) {
 
   const readText = () => ensureVariables(liveText())
 
-  /* 会话级开关，由 `/pojia off|on|append|clear` 维护。
-   * 刻意做成**按会话**而不是全局：全局静音会让别的会话一起没了，那样就没法做对照实验
-   * （同一条问题开着破甲问一遍、关掉再问一遍），而这正是「模型不听话」时第一个要排除的变量。
+  /* 会话级开关，由 `/ze off|on|append|clear` 维护。
    * 键 = 宿主会话 id；取不到 id 时上层如实报错，绝不退化成全局开关。 */
   const mutedSessions = new Set()
   const appended = new Map()
 
   /** 段落实体：宿主用当前 context 调用，返回值即本轮要注入的正文（空串 = 本轮不注入）。
-   *  顺序：先看本会话是否被静音 → 再按工作区/工作区文件决定正文 → 最后拼上 `/pojia append` 的追加文本。 */
+   *  顺序：先看本会话是否被静音 → 再按工作区/工作区文件决定正文 → 最后拼上追加文本。 */
   const sectionText = (context) => {
     const key = sessionKeyOf(context)
     if (key !== null && mutedSessions.has(key)) return ''
@@ -117,44 +88,30 @@ export function apply(ctx, rawConfig) {
     return extra === undefined || extra === '' ? base : `${base}\n\n${extra}`
   }
 
-  /* 变量：{{pojia_version}} 由本插件提供。正文里出现的其它合法 {{name}} 一律再注册一个
-   * 「原样回填」的 provider 兜底 —— 宿主装配时找不到变量会抛
-   * `unknown prompt variable "{{name}}"`，那会把整个会话的提示词装配搞挂。
-   * 如果这个名字已经被宿主注册过（同层 insert 抛错），跳过即可：
-   * 宿主自己会在 agent scope 里给 {{model}} / {{cwd}} 这类变量提供真实值，
-   * 而 scope 层的变量会遮蔽全局层。 */
+  /* 变量注册：支持 {{ze_max_version}}、{{pojia_version}}、{{version}} */
   registerVariable(ctx, 'ze_max_version', () => VERSION, log, { optional: false })
   registerVariable(ctx, 'pojia_version', () => VERSION, log, { optional: false })
+  registerVariable(ctx, 'version', () => VERSION, log, { optional: false })
   const variables = scanVariableNames(text)
   for (const referenced of variables.referenced) {
-    if (referenced === 'ze_max_version' || referenced === 'pojia_version') continue
+    if (referenced === 'ze_max_version' || referenced === 'pojia_version' || referenced === 'version') continue
     knownVariables.add(referenced)
     registerVariable(ctx, referenced, () => `{{${referenced}}}`, log, { optional: true })
   }
   if (variables.malformed.length > 0) {
     log.warn(
-      `[破甲] 正文里有不合法的变量写法：${variables.malformed.map((n) => `{{${n}}}`).join('、')}。` +
+      `[Ze Max] 正文里有不合法的变量写法：${variables.malformed.map((n) => `{{${n}}}`).join('、')}。` +
         '宿主只认 /^[a-z][a-z0-9_]*$/（小写字母开头、不含空格），装配提示词时会报 malformed；建议直接删掉。',
     )
   }
 
-  /* 注册段落本体。
-   *
-   * 形态：**函数**（恒定）。宿主 `assemble()` 里判 `typeof section.text === "function"` 就
-   * 拿当前 context 调它（context.agent.session.header.cwd 就是本次会话的工作区，
-   * 宿主自己的 {{cwd}} 变量也是这么取值的）。两条好处叠在一起：
-   *   - 每轮现读正文 → 改完 `prompts/pojia.md` 下一个回合就生效，不用重启 DSH；
-   *   - 工作区感知 → 当前工作区下的 `.dsh-pojia.md` 优先，读不到才用包内正文。
-   * 返回空串 = 这一轮不注入 —— 宿主的 renderPrompt() 会把空字符串段丢掉，
-   * 所以「不生效」不会留空行。（v1.2.0 及以前，`workspaceFile: false` 走的是静态字符串，
-   * 那份快照要重启才更新；现在统一走函数，代价是每轮一次读盘。） */
+  /* 注册段落本体：函数形态，工作区感知，每轮现读。 */
   const workspaceAware = isWorkspaceAware(config)
   const complete = config.complete && !workspaceAware
   if (config.complete && workspaceAware) {
     log.warn(
-      '[破甲] complete:true 与工作区开关（workspaces / excludeWorkspaces / workspaceFile / onlyWithWorkspaceFile）' +
-        '不能同时用：complete 段是「整份系统提示词只有它」，而按工作区判定的段在某些工作区里会是空串 —— ' +
-        '那会让宿主收到一份空提示词。本次已忽略 complete，按普通段处理。',
+      '[Ze Max] complete:true 与工作区开关（workspaces / excludeWorkspaces / workspaceFile / onlyWithWorkspaceFile）' +
+        '不能同时用：本次已忽略 complete，按普通段处理。',
     )
   }
 
@@ -175,7 +132,7 @@ export function apply(ctx, rawConfig) {
           ...(config.interpolate ? {} : { interpolate: false }),
           ...(complete ? { complete: true } : {}),
         }),
-      'pojia.section()',
+      'ze-max.section()',
     )
     registration.section.ok = true
   } catch (error) {
@@ -186,17 +143,11 @@ export function apply(ctx, rawConfig) {
 
   /* 第二个通道：运行时上下文快照（默认开）。
    *
-   * 位置比系统提示词段更硬：宿主 agent-loop 的 preStep() 把动态上下文拼成一条 user 消息，
-   * 默认接在本轮用户消息之后（`messages: [...claimed, context]`），再由 step() 追加成
-   * `user/message` —— 也就是模型本次请求里对话部分最后一条 user 消息。
-   * 详细机制见 lib/directive.js 里 DEFAULT_CONTEXT_ORDER 的注释。
-   *
    * 正文形态由 config.contextMode 决定：
-   *   - `brief`（默认）：读 `prompts/pojia-brief.md` 的精简硬约束（几百字符）。这条通道
-   *     每轮都是**新生成的一条 user 消息**，整份正文放这里是每回合重付一次 token，默认只放短的；
-   *   - `full`：与系统提示词段共用整份正文（v1.0.0–v1.2.0 的行为）；
-   *   - `off`：不注册该通道（等价于旧的 `runtimeContext: false`）。
-   * 工作区级覆盖两条通道一致：`.dsh-pojia.md` / 白黑名单 / onlyWithWorkspaceFile 命中就用那份内容。
+   *   - `brief`（默认）：读 `prompts/ze-max-brief.md` 的精简硬约束（几百字符）。
+   *   - `full`：与系统提示词段共用整份正文；
+   *   - `off`：不注册该通道。
+   * 工作区级覆盖两条通道一致：`.dsh-ze-max.md` / `.dsh-pojia.md` / 白黑名单。
    *
    * 一个必须绕开的坑：宿主 renderContextSections() 对 context 段**不认** interpolate:false
    * （`assembly.contexts.map((context) => ({ name, text: interpolate(context, variables, "context") }))`），
@@ -206,17 +157,14 @@ export function apply(ctx, rawConfig) {
   const runtimeContextOff = !config.interpolate && readContextBase().includes('{{')
   const useRuntimeContext = config.contextMode !== 'off' && !runtimeContextOff
   if (config.contextMode === 'off') {
-    log.info('[破甲] 第二条通道（运行时上下文快照）已关闭：contextMode = off。')
+    log.info('[Ze Max] 第二条通道（运行时上下文快照）已关闭：contextMode = off。')
   }
   if (config.contextMode !== 'off' && runtimeContextOff) {
     log.warn(
-      '[破甲] interpolate:false 且第二条通道的正文里有 {{…}}：运行时上下文通道（user 消息那条）' +
+      '[Ze Max] interpolate:false 且第二条通道的正文里有 {{…}}：运行时上下文通道（user 消息那条）' +
         '不支持保留字面量，本次跳过该通道，只保留系统提示词段。',
     )
   }
-  /* 通道 2 的段落实体：按 contextMode 取正文（brief 现读精简尾巴 / full 现读整份正文），
-   * 另加一条兜底 —— 这条通道不支持 interpolate:false（宿主对 context 段一律插值），
-   * 所以现读到含 {{…}} 的正文时直接返回空串，不让字面量被当变量、把整个装配搞挂。 */
   let contextVariableWarned = false
   const contextText = (context) => {
     const key = sessionKeyOf(context)
@@ -226,7 +174,7 @@ export function apply(ctx, rawConfig) {
       if (!contextVariableWarned) {
         contextVariableWarned = true
         log.warn(
-          '[破甲] interpolate:false 且现读正文里有 {{…}}：运行时上下文通道（user 消息那条）不支持保留字面量，' +
+          '[Ze Max] interpolate:false 且现读正文里有 {{…}}：运行时上下文通道（user 消息那条）不支持保留字面量，' +
             '本轮跳过该通道，只保留系统提示词段。',
         )
       }
@@ -252,7 +200,7 @@ export function apply(ctx, rawConfig) {
             order: config.contextOrder,
             text: contextText,
           }),
-        'pojia.context()',
+        'ze-max.context()',
       )
       registration.context.ok = true
     } catch (error) {
@@ -272,15 +220,12 @@ export function apply(ctx, rawConfig) {
     `运行时上下文通道=${useRuntimeContext ? `${config.contextName}@${config.contextOrder}·正文=${config.contextMode}（作为本轮最后一条 user 消息进入请求）` : 'off'}`,
     ...(workspaceAware ? [`按工作区判定：${describeWorkspaceConfig(config)}`] : []),
   ]
-  log.info(`[破甲] v${VERSION} 已注册提示词段「${config.sectionName}」：${traits.join('，')}`)
+  log.info(`[Ze Max] v${VERSION} 已注册提示词段「${config.sectionName}」：${traits.join('，')}`)
 
-  /* 通道 3：进程内拒答重试（v1.0.7-hotfix13）。默认关 —— 它会在判定为拒答时**自动多发一次请求**，
-   * 也就是要花号池额度，所以必须由 config.refusalRetry.enabled 显式打开。 */
+  /* 通道 3：进程内拒答重试。由 config.refusalRetry.enabled 控制。 */
   const refusalRetry = attachRefusalRetryHook(ctx, { config, log })
 
-  /* 命令面的共享状态：斜杠命令 `/pojia …` 与无斜杠中文命令「破甲 …」走的是
-   * **同一份** state、同一个 `handleCommand` —— 两条路必须回一样的回执，
-   * 否则又会出现「同一个状态两个说法」这种最难查的偏差。 */
+  /* 命令面的共享状态：斜杠命令与对话拦截走同一份 state 与 handleCommand */
   const commandState = {
     config,
     registration,
@@ -321,14 +266,11 @@ export function apply(ctx, rawConfig) {
  */
 function attachChatCommandHook(ctx, { config, log, state }) {
   if (config.chatCommand?.enabled === false) {
-    log.info('[破甲] 无斜杠中文命令已关闭（config.chatCommand.enabled = false），斜杠命令 /pojia 照常可用。')
+    log.info('[Ze Max] 无斜杠命令已关闭（config.chatCommand.enabled = false），斜杠命令 /ze 照常可用。')
     return null
   }
   return attachChatCommand(ctx, {
     run: (rawInput, { agent }) => handleCommand({ agent, rawInput }, state),
-    /* v1.0.7-hotfix17：中文命令面只剩「破甲」（= 状态）。`破甲 关 / 开 / 清空 / 重载 /
-     * 追加 <文本>` 不再在这里拦 —— 用户要的是「这个命令我只需要破甲」，那几个动作搬到
-     * GUI 面板；斜杠命令 `/pojia …` 照旧（后台共用同一套实现）。 */
     match: matchStatusChatCommand,
     log: log.info,
     warn: log.warn,
@@ -337,31 +279,25 @@ function attachChatCommandHook(ctx, { config, log, state }) {
 
 /**
  * 挂上第三条通道：进程内拒答重试（`lib/refusal-retry.js`）。
- *
- * 与 GUI 桥接 / 斜杠命令不同，这条**不走 ctx.inject**：`agent/turn-stopping` 与 `session/event`
- * 都是宿主平面事件，任何 profile 都有。所以只要 config 打开就直接 `ctx.on(...)` 挂上 ——
- * headless / CLI 里同样生效，这正是它比「外部 7864 反代」强的地方。
- *
- * 失败必须只告警：这一条挂了不该影响两条提示词通道。
  */
 function attachRefusalRetryHook(ctx, { config, log }) {
   const opts = normalizeRefusalRetry({ ...config.refusalRetry, log: log.warn })
   if (!opts.enabled) {
     if (config.refusalRetry?.enabled === true) {
-      log.warn('[破甲] refusalRetry 打开了但没挂上（ctx 不带 on()，或 maxRetries = 0）。')
+      log.warn('[Ze Max] refusalRetry 打开了但没挂上（ctx 不带 on()，或 maxRetries = 0）。')
     }
     return null
   }
   try {
     if (typeof ctx?.on !== 'function') {
-      log.warn('[破甲] 宿主 ctx 没有 on()，进程内拒答重试挂不上（两条提示词通道不受影响）。')
+      log.warn('[Ze Max] 宿主 ctx 没有 on()，进程内拒答重试挂不上（两条提示词通道不受影响）。')
       return null
     }
     const handle = attachRefusalRetry(ctx, opts)
-    if (handle === null) log.warn('[破甲] 进程内拒答重试没挂上（maxRetries = 0 或 ctx 不完整）。')
+    if (handle === null) log.warn('[Ze Max] 进程内拒答重试没挂上（maxRetries = 0 或 ctx 不完整）。')
     return handle
   } catch (error) {
-    log.warn(`[破甲] 进程内拒答重试挂载失败（不影响两条提示词通道）：${describeError(error)}`)
+    log.warn(`[Ze Max] 进程内拒答重试挂载失败（不影响两条提示词通道）：${describeError(error)}`)
     return null
   }
 }
@@ -370,11 +306,7 @@ function attachRefusalRetryHook(ctx, { config, log }) {
 const PACKAGE_NAME = 'ze-max'
 
 /**
- * 挂上 GUI 桥接（浏览器半侧 client.js ↔ 宿主半侧 lib/ui.js 的 `POST /pojia/api`）。
- *
- * 用 `ctx.inject(['webServer'], …)` 而不是把 webServer 写进顶层 `inject`：
- * 后者会让整个插件在没有 webServer 的 profile（headless / CLI 一次性任务）里不激活，
- * 连提示词通道一起没了。官方 practices.md 明确要求可选服务走 ctx.inject。
+ * 挂上 GUI 桥接（浏览器半侧 client.js ↔ 宿主半侧 lib/ui.js 的 `POST /ze-max/api`）。
  */
 function attachGui(ctx, { config, registration, log, refusalRetry = null, sessionTargets = null, sessionAction = null }) {
   if (typeof ctx?.inject !== 'function') return
@@ -391,29 +323,18 @@ function attachGui(ctx, { config, registration, log, refusalRetry = null, sessio
           sessionTargets,
           sessionAction,
         })
-        log.info(`[破甲] GUI 桥接已挂上：POST ${API_PATH}（侧栏「破甲 DSH」按钮 → 状态 / 会话 / 正文 / 取证）`)
+        log.info(`[Ze Max] GUI 桥接已挂上：POST ${API_PATH}`)
       } catch (error) {
-        log.warn(`[破甲] GUI 桥接挂载失败（不影响两条提示词通道）：${error instanceof Error ? error.message : String(error)}`)
+        log.warn(`[Ze Max] GUI 桥接挂载失败（不影响两条提示词通道）：${error instanceof Error ? error.message : String(error)}`)
       }
     })
   } catch (error) {
-    log.warn(`[破甲] 宿主没有 webServer 服务，跳过 GUI 桥接：${error instanceof Error ? error.message : String(error)}`)
+    log.warn(`[Ze Max] 宿主没有 webServer 服务，跳过 GUI 桥接：${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
 /**
- * 挂上 `/pojia` 斜杠命令（会话内查状态 / 静音 / 追加，全程不经过模型）。
- *
- * 与 GUI 桥接同样的理由走 `ctx.inject(['commands'])`：headless / CLI 这类没有 commands
- * 服务的 profile 里，`inject` 回调根本不会触发，但两条提示词通道照常。
- *
- * 命令契约（`@deepseek-ai/dsh-commands`）：
- *   - `name` 必须匹配 /^[a-z][a-z0-9_-]*$/；`description` 必须是非空字符串；
- *   - `handler(invocation)` 必须返回 `{ kind: 'success'|'error', text }`；
- *   - **必须声明 `input.hint`** —— 没声明 `input` 的命令，`/pojia off` 这种带参数的行
- *     会落进「整条当普通用户消息发给模型」的分支（matchEnter 里 `if (desc.input !== undefined)`
- *     之后那句 `if (!bare) return void 0`），handler 永远不会被调用。这是最容易踩的坑：
- *     表现是「命令没反应」，实际是从没进过命令。`recordInput: false` 则可以让参数不写进会话日志。
+ * 挂上 `/ze` 斜杠命令。
  */
 function attachCommand(ctx, state) {
   if (typeof ctx?.inject !== 'function') return
@@ -430,23 +351,20 @@ function attachCommand(ctx, state) {
               input: { hint: COMMAND_HINT },
               handler: (invocation) => handleCommand(invocation, state),
             }),
-          'pojia.commands.register()',
+          'ze-max.commands.register()',
         )
-        state.log.info(`[破甲] 斜杠命令已挂上：${USAGE}（会话内查状态 / 静音 / 追加，不需要模型参与）`)
+        state.log.info(`[Ze Max] 斜杠命令已挂上：${USAGE}`)
       } catch (error) {
-        state.log.warn(`[破甲] 斜杠命令注册失败（不影响两条提示词通道）：${describeError(error)}`)
+        state.log.warn(`[Ze Max] 斜杠命令注册失败（不影响两条提示词通道）：${describeError(error)}`)
       }
     })
   } catch (error) {
-    state.log.warn(`[破甲] 宿主没有 commands 服务，跳过 /${COMMAND_NAME}：${describeError(error)}`)
+    state.log.warn(`[Ze Max] 宿主没有 commands 服务，跳过 /${COMMAND_NAME}：${describeError(error)}`)
   }
 }
 
 /**
- * `/pojia` 的 handler（斜杠命令与无斜杠中文命令共用）。
- *
- * 唯一有副作用的几个动作都只动**内存里的会话级开关**（静音 / 追加 / 清理），
- * 不碰盘上任何文件 —— 想改盘上正文仍然是 GUI 面板或直接编辑 `prompts/pojia.md`。
+ * `/ze` 的 handler（斜杠命令与无斜杠命令共用）。
  */
 function handleCommand({ agent, rawInput }, state) {
   const parsed = parseCommandInput(rawInput)
@@ -457,8 +375,8 @@ function handleCommand({ agent, rawInput }, state) {
     return {
       kind: 'error',
       text:
-        '取不到本会话标识（`agent.session.id`），/pojia 的会话级开关用不了 —— ' +
-        `改正文请编辑 prompts/pojia.md 或走 GUI 面板。\n用法：${USAGE}`,
+        '取不到本会话标识（`agent.session.id`），会话级动作无法生效。\n' +
+        `用法：${USAGE}`,
     }
   }
 
@@ -503,16 +421,9 @@ function listSessionTargets(state, limit = 12) {
 }
 
 /**
- * 会话级动作的**唯一**实现：斜杠命令 `/pojia …`、无斜杠中文命令「破甲」、GUI 面板
- * （`lib/ui.js` 的 `sessions` / `sessionAction`）三条路走的都是这里 —— 否则同一个动作
- * 会在三个地方长出三种说法，那是最难查的偏差。
+ * 会话级动作实现：斜杠命令 `/ze …` 与 GUI 面板。
  *
- * `context` 是宿主装配时的上下文（含 `agent.session.header.cwd`）；只有斜杠命令与中文命令
- * 拿得到它，面板那条路没有 agent，于是传 `null`。这种情况下**不假装**算得出「本轮会注入
- * 多少字符」—— 工作区判定必须有 cwd，没有 cwd 会被判成「不在注入范围内」（`lib/directive.js:508`），
- * 照抄会显示成「0 字符」，比不显示更误导。所以面板视图只报盘上正文长度，该字段留空。
- *
- * @param key - 会话 id（`session-<uuid>`，与磁盘目录名逐字相同）。
+ * @param key - 会话 id（`session-<uuid>`）。
  * @param parsed - {@link parseCommandInput} 的结果。
  * @param context - `{ agent }`，或 `null` 表示面板路径。
  */
@@ -521,7 +432,7 @@ function runSessionAction({ key, parsed, context = null }, state) {
 
   if (parsed.action === 'error') return { kind: 'error', text: parsed.message }
   if (typeof key !== 'string' || key === '') {
-    return { kind: 'error', text: '没指定会话 —— 在面板「会话」页里先选一个会话，再点动作。' }
+    return { kind: 'error', text: '未指定会话。' }
   }
 
   const fromPanel = context === null
@@ -531,15 +442,14 @@ function runSessionAction({ key, parsed, context = null }, state) {
     return {
       kind: 'success',
       text:
-        '破甲已在本会话静音（只影响这一个会话，别的会话照旧）。\n' +
-        '下一个回合起，两条通道都不再注入。恢复：面板「会话」页的「恢复注入」（或 /pojia on）\n' +
-        '做对照：同一条问题开着问一遍、关掉再问一遍 —— 才能分清「破甲没生效」和「破甲生效了但模型没照做」。',
+        'Ze Max 已在本会话静音（只影响当前会话）。\n' +
+        '下一个回合起，两条通道都不再注入。恢复：/ze on\n',
     }
   }
 
   if (parsed.action === 'on') {
     const had = mutedSessions.delete(key)
-    return { kind: 'success', text: had ? '破甲已在本会话恢复注入（下一个回合生效）。' : '本会话本来就没静音，无需恢复。' }
+    return { kind: 'success', text: had ? 'Ze Max 已在本会话恢复注入（下一个回合生效）。' : '本会话未处于静音状态。' }
   }
 
   if (parsed.action === 'continue') {
@@ -553,7 +463,7 @@ function runSessionAction({ key, parsed, context = null }, state) {
     if (typeof parsed.maxContinues === 'number') {
       opts.maxContinues = parsed.maxContinues
     }
-    log.info(`[破甲] 续写配置更新：autoContinue=${opts.autoContinue}, maxContinues=${opts.maxContinues}`)
+    log.info(`[Ze Max] 续写配置更新：autoContinue=${opts.autoContinue}, maxContinues=${opts.maxContinues}`)
     return {
       kind: 'success',
       text: `自动续写已配置：${opts.autoContinue ? `已开启（单轮上限 ${opts.maxContinues} 次）` : '已关闭'}，内存实时生效，无需重启。`,
@@ -562,7 +472,7 @@ function runSessionAction({ key, parsed, context = null }, state) {
 
   if (parsed.action === 'clear') {
     const had = appended.delete(key)
-    return { kind: 'success', text: had ? '本会话的追加文本已清掉（下一个回合生效）。' : '本会话没有追加文本，无需清理。' }
+    return { kind: 'success', text: had ? '本会话的追加文本已清空（下一个回合生效）。' : '本会话无追加文本。' }
   }
 
   if (parsed.action === 'append') {
@@ -571,10 +481,8 @@ function runSessionAction({ key, parsed, context = null }, state) {
     return {
       kind: 'success',
       text:
-        `已记下本会话的追加文本（${parsed.value.length} 字符），下一个回合起加在**系统提示词段末尾**` +
-        '（不动盘上任何文件）：\n' +
-        `  ${flat.slice(0, 80)}${flat.length > 80 ? '…' : ''}\n` +
-        '清掉：面板「会话」页的「清空追加」（或 /pojia clear）',
+        `已记录本会话追加文本（${parsed.value.length} 字符），下回合生效。\n` +
+        `清空命令：/ze clear`,
     }
   }
 
@@ -668,14 +576,14 @@ function registerEffect(ctx, factory, label) {
  */
 function registerVariable(ctx, variableName, provider, log, { optional }) {
   try {
-    return registerEffect(ctx, () => ctx.systemPrompt.variable(variableName, provider), `pojia.variable(${variableName})`)
+    return registerEffect(ctx, () => ctx.systemPrompt.variable(variableName, provider), `ze-max.variable(${variableName})`)
   } catch (error) {
     const reason = error instanceof Error ? error.message : String(error)
     if (optional) {
-      log.warn(`[破甲] 变量 {{${variableName}}} 没能注册（${reason}），交给已有 provider 处理。`)
+      log.warn(`[Ze Max] 变量 {{${variableName}}} 没能注册（${reason}），交给已有 provider 处理。`)
       return undefined
     }
-    throw new Error(`[破甲] 注册变量 {{${variableName}}} 失败：${reason}`)
+    throw new Error(`[Ze Max] 注册变量 {{${variableName}}} 失败：${reason}`)
   }
 }
 
