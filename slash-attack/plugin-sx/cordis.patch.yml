@@ -1,5 +1,0 @@
-# 归本 bundle 的 patch 层。insert 是必须的形态 —— 非 insert 的 patch 只按 id
-# 定位已存在的 row，目标不存在时 loader 只 warn + 跳过（本机 2026-10-05 踩过）。
-- insert:
-    - id: sx
-      name: '@local/sx'
