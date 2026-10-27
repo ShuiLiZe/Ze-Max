@@ -18,5 +18,5 @@
           budgetMs: 180000
           headChars: 1200
           requireTrigger: false
-          reframesDir: ./tools/reframes
+          reframesDir: ./prompts/reframes
           sourceKind: ze-max-refusal-retry

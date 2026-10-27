@@ -12,7 +12,8 @@
  * 否则整段脚本会以 `Unexpected token 'export'` 失败、整个条目无法激活。
  */
 
-window.__ModuleLoader__.load({
+if (typeof window !== 'undefined' && window.__ModuleLoader__) {
+  window.__ModuleLoader__.load({
   id: 'ze-max',
   factory: (require) => {
     let React
@@ -171,3 +172,4 @@ window.__ModuleLoader__.load({
     return { apply, inject: ['slots'], name: 'ze-max' }
   },
 })
+}
