@@ -1,7 +1,7 @@
 {
   "name": "ze-max",
-  "version": "1.0.0",
-  "description": "Ze Max: 极简纯净常驻执行锁定与核心攻防套件 (Zero WebUI · Zero Bloat · Full Output)",
+  "version": "1.1.0",
+  "description": "Ze Max: 极简纯净常驻执行锁定与核心攻防套件 + 控制面板 (Zero WebUI Bloat · Full Output)",
   "license": "MIT",
   "type": "module",
   "main": "index.js",

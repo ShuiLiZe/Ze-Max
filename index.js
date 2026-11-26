@@ -4,11 +4,16 @@
  * 往 DSH 的提示词注册表（`systemPrompt` 服务）里注册两个通道：
  *   1. 宿主平面系统提示词段（`section`），默认 order 10300；
  *   2. 运行时上下文（`context`），默认 order 130，作为模型请求里对话部分的最后一条 user 消息。
- * 正文支持热重载，工作区支持 `.dsh-ze-max.md` / `.dsh-pojia.md` 针对性覆盖。
+ * 加上五条会话级通道（拒答重试 / 熔断抢救 / 口语解耦 / 撤销 / 出口闸门）与一套 GUI/命令面。
+ *
+ * 正文支持热重载与运行期切换（`/ze 规则`），工作区覆盖文件是 `.ze-max.md`。
  */
 import { createRequire } from 'node:module'
+import { readFileSync } from 'node:fs'
+import { isAbsolute, resolve } from 'node:path'
 import {
   DEFAULT_SECTION_NAME,
+  HERE,
   VERSION,
   createLiveBrief,
   createLiveStealth,
@@ -20,6 +25,9 @@ import {
   scanVariableNames,
 } from './lib/directive.js'
 import { API_PATH, attach, dshHome, sessionFiles } from './lib/ui.js'
+import { attachRewind, formatBoundaries } from './lib/rewind.js'
+import { clearEgressCache, egressStatus, probeEgress } from './lib/egress.js'
+import { listRules, readRule, ruleInfo } from './lib/report.js'
 import {
   COMPACTION_EVENT_TYPES,
   COMPACTION_MARKERS,
@@ -96,9 +104,29 @@ export function apply(ctx, rawConfig) {
   /* 熔断抢救切过来的会话：这些会话的注入体改用低密度措辞版正文。 */
   const stealthSessions = new Set()
 
-  /** 取本会话该用的正文：低密度会话用 stealth 版，其它用标准版。 */
-  const readTextFor = (key) =>
-    key !== null && stealthSessions.has(key) ? ensureVariables(liveStealth.read()) : readText()
+  /* 运行期临时切换的正文文件（`/ze 规则 <文件名>`）：空 = 用补丁行配的那份。
+   * 只改内存、不写盘 —— 想永久换就改 cordis.patch.yml 的 textFile，
+   * 面板里的「保存正文」走的是写盘那条路，两者刻意分开。 */
+  let ruleOverride = null
+
+  /** 读运行期覆盖的正文；读不动就退回 null（让调用方走默认那条路）。 */
+  const readOverride = () => {
+    if (ruleOverride === null) return null
+    try {
+      const text = readFileSync(isAbsolute(ruleOverride) ? ruleOverride : resolve(HERE, ruleOverride), 'utf8')
+      return text.trim() === '' ? null : text
+    } catch {
+      log.warn(`[Ze Max] 运行期正文 ${ruleOverride} 读不动，本次退回默认正文。`)
+      return null
+    }
+  }
+
+  /** 取本会话该用的正文：运行期覆盖 > 低密度会话用 stealth 版 > 标准版。 */
+  const readTextFor = (key) => {
+    const override = readOverride()
+    if (override !== null) return ensureVariables(override)
+    return key !== null && stealthSessions.has(key) ? ensureVariables(liveStealth.read()) : readText()
+  }
 
   /** 段落实体：宿主用当前 context 调用，返回值即本轮要注入的正文（空串 = 本轮不注入）。
    *  顺序：先看本会话是否被静音 → 再按工作区/工作区文件决定正文 → 最后拼上追加文本。 */
@@ -426,6 +454,10 @@ export function apply(ctx, rawConfig) {
   /* 通道 5：直白口语自动解耦与零拦截穿透重写。由 config.autoDecouple.enabled 控制。 */
   const autoDecouple = attachDecoupleRewrite(ctx, { config, log })
 
+  /* 通道 7：撤销（宿主 sessionController.fork 的封装）。不 inject —— host 平面服务，
+   * 拿不到就如实报「不可用」，绝不假装成功。 */
+  const rewind = attachRewind(ctx, { log: log.info, home: dshHome(process.env) })
+
   /* 命令面的共享状态：斜杠命令与对话拦截走同一份 state 与 handleCommand */
   const commandState = {
     config,
@@ -439,8 +471,22 @@ export function apply(ctx, rawConfig) {
     refusalRetry,
     fuseGuard,
     autoDecouple,
+    rewind,
+    /* 出口闸门：面板与 `/ze 出口` 共用同一份缓存，连点不会重复跑 7 秒探针。 */
+    egress: {
+      status: () => egressStatus(),
+      probe: (force) => probeEgress(ctx, { home: dshHome(process.env), force: force === true, log: log.info }),
+      clear: () => clearEgressCache(),
+    },
     lastTextChars: null,
     chatCommand: null,
+    /* 运行期正文覆盖（`/ze 规则`）：getter 让 runSessionAction 随时读到最新值。 */
+    getRuleOverride: () => ruleOverride,
+    setRuleOverride: (value) => {
+      ruleOverride = value === null || value === '' ? null : value
+      return ruleOverride
+    },
+    ctx,
   }
 
   attachGui(ctx, {
@@ -453,6 +499,21 @@ export function apply(ctx, rawConfig) {
      * 中文命令**同一个** runSessionAction，所以三种入口的回执一字不差。 */
     sessionTargets: () => listSessionTargets(commandState),
     sessionAction: (request) => runSessionAction(sessionActionOf(request), commandState),
+    /* 面板新增的三块：规则集、撤销、出口闸门。同样直接复用下面的实现，不另写一套。 */
+    rules: () => ruleInfo(config, ruleOverride),
+    readRule: (file) => readRule(file),
+    rewind: {
+      status: () => rewind.status(),
+      /* 面板要原始结构（boundaries/error/path/partial），不要拼好的文案 —— 它自己排版。 */
+      boundaries: (sessionId) => rewind.boundaries(sessionId),
+      fork: (sessionId, atSeq) => rewind.fork(sessionId, atSeq),
+    },
+    egress: {
+      status: () => egressStatus(),
+      probe: async (force) => probeEgress(ctx, { home: dshHome(process.env), force: force === true, log: log.info }),
+      clear: () => clearEgressCache(),
+    },
+    ctx,
   })
   attachCommand(ctx, commandState)
   commandState.chatCommand = attachChatCommandHook(ctx, { config, log, state: commandState })
@@ -513,7 +574,23 @@ const PACKAGE_NAME = 'ze-max'
 /**
  * 挂上 GUI 桥接（浏览器半侧 client.js ↔ 宿主半侧 lib/ui.js 的 `POST /ze-max/api`）。
  */
-function attachGui(ctx, { config, registration, log, refusalRetry = null, fuseGuard = null, sessionTargets = null, sessionAction = null }) {
+function attachGui(
+  ctx,
+  {
+    config,
+    registration,
+    log,
+    refusalRetry = null,
+    fuseGuard = null,
+    sessionTargets = null,
+    sessionAction = null,
+    rules = null,
+    readRule: readRuleFn = null,
+    rewind = null,
+    egress = null,
+    ctx: hostCtx = null,
+  },
+) {
   if (typeof ctx?.inject !== 'function') return
   try {
     ctx.inject(['webServer'], (webCtx) => {
@@ -528,6 +605,13 @@ function attachGui(ctx, { config, registration, log, refusalRetry = null, fuseGu
           dshVersion: readDshVersion(),
           sessionTargets,
           sessionAction,
+          rules,
+          readRule: readRuleFn,
+          rewind,
+          egress,
+          /* 面板上的「保存正文」等动作要在宿主进程里跑子进程/取服务时用得到 —— 传原 ctx，
+           * 不是 webServer 那个 scope（scope 上拿不到 host 平面服务）。 */
+          host: hostCtx ?? ctx,
         })
         log.info(`[Ze Max] GUI 桥接已挂上：POST ${API_PATH}`)
       } catch (error) {
@@ -592,8 +676,8 @@ function handleCommand({ agent, rawInput }, state) {
 /**
  * GUI 面板发来的一单动作 → {@link runSessionAction} 要的形状。
  *
- * 面板只认 `off / on / clear / reload / append` 五个动作（`lib/ui.js` 里再校验一次），
- * 文案与斜杠命令走同一个 `parseCommandInput`，所以回执一字不差。
+ * 面板与斜杠命令的文案走同一个 `parseCommandInput`，所以回执一字不差。
+ * `request.action` 就是 `/ze` 后面的那个词，因此 rules / rewind / egress 也自动被面板认。
  */
 function sessionActionOf(request) {
   const action = typeof request?.action === 'string' ? request.action : ''
@@ -606,6 +690,10 @@ function sessionActionOf(request) {
   if (action === 'fuse') {
     /* 面板发 `{action:'fuse', text:'低密度'|'恢复'|'开'|'关'}`；text 为空即看状态。 */
     return { key: sessionId, parsed: parseCommandInput(text === '' ? '熔断' : `熔断 ${text}`), context: null }
+  }
+  /* rules / rewind / egress：`text` 就是子命令（带空格也行，parseCommandInput 会再切一次）。 */
+  if (action === 'rules' || action === 'rewind' || action === 'egress') {
+    return { key: sessionId, parsed: parseCommandInput(text === '' ? action : `${action} ${text}`), context: null }
   }
   return { key: sessionId, parsed: parseCommandInput(action === 'append' ? `append ${text}` : action), context: null }
 }
@@ -626,6 +714,7 @@ function listSessionTargets(state, limit = 12) {
     mtime: item.mtime,
     bytes: item.bytes,
     muted: state.mutedSessions.has(item.id),
+    stealth: state.stealthSessions.has(item.id),
     appendedChars: (state.appended.get(item.id) ?? '').length,
   }))
 }
@@ -641,7 +730,10 @@ function runSessionAction({ key, parsed, context = null }, state) {
   const { config, log, readText, sectionText, mutedSessions, appended } = state
 
   if (parsed.action === 'error') return { kind: 'error', text: parsed.message }
-  if (typeof key !== 'string' || key === '') {
+  /* rules / egress 是全局的（不针对某个会话）：面板与命令都不带 sessionId 也要能用。
+   * 其余动作都是会话级，取不到会话 id 就如实报错，绝不退化成全局开关。 */
+  const sessionFree = parsed.action === 'rules' || parsed.action === 'egress'
+  if (!sessionFree && (typeof key !== 'string' || key === '')) {
     return { kind: 'error', text: '未指定会话。' }
   }
 
@@ -737,6 +829,115 @@ function runSessionAction({ key, parsed, context = null }, state) {
     }
   }
 
+  /* ───────────── 规则集：运行期切换注入正文 ───────────── */
+  if (parsed.action === 'rules') {
+    if (parsed.sub === 'reset') {
+      const had = state.setRuleOverride(null)
+      return {
+        kind: 'success',
+        text: had === null
+          ? '本来就在补丁行配的正文上，没有运行期覆盖要撤。'
+          : `已撤掉运行期覆盖，回到补丁行配的正文（下一回合生效）。\n原覆盖：${had}`,
+      }
+    }
+    if (parsed.sub === 'switch') {
+      const wanted = String(parsed.value ?? '').trim()
+      if (wanted === '') return { kind: 'error', text: '要切到哪一份？用法：/ze 规则 <文件名>（先 /ze 规则 看候选）' }
+      /* 允许只写主名：`/ze 规则 ze-max-stealth` 能命中 `ze-max-stealth.md`。 */
+      const candidates = listRules().files
+      const hit =
+        candidates.find((item) => item.name === wanted) ??
+        candidates.find((item) => item.name === `${wanted}.md`) ??
+        candidates.find((item) => item.name.toLowerCase() === wanted.toLowerCase()) ??
+        candidates.find((item) => item.name.toLowerCase() === `${wanted}.md`.toLowerCase()) ??
+        null
+      if (hit === null) {
+        return {
+          kind: 'error',
+          text: `包内没有这份正文：${wanted}\n候选：${candidates.map((item) => item.name).join('、') || '（prompts 目录读不到）'}`,
+        }
+      }
+      const read = readRule(hit.file)
+      if (read.ok !== true) return { kind: 'error', text: `这份正文读不动，没有切换：${read.error}` }
+      state.setRuleOverride(hit.file)
+      log.info(`[Ze Max] 运行期正文切到 ${hit.name}（${read.bytes} 字节）`)
+      return {
+        kind: 'success',
+        text:
+          `已把本机注入正文切到 ${hit.name}（${read.bytes} 字节，下一回合生效）。\n` +
+          `只改内存、不写盘；重启 DSH 后回到补丁行配的那份。\n撤销：/ze 规则 重置`,
+      }
+    }
+    const info = ruleInfo(state.config, state.getRuleOverride())
+    const active = info.activeFile === null ? '行内正文（config.text）' : info.activeFile
+    const lines = [`正文目录：${info.dir}`]
+    if (info.error) lines.push(`目录读不动：${info.error}`)
+    lines.push(`当前生效：${active}${info.overrideFile ? '（运行期临时覆盖）' : ''}`)
+    lines.push('候选：')
+    for (const item of info.files) {
+      lines.push(`  ${item.active ? '▶' : '·'} ${item.name}  ${(item.bytes / 1024).toFixed(1)} KB`)
+    }
+    lines.push('切换：/ze 规则 <文件名> · 撤销覆盖：/ze 规则 重置')
+    return { kind: 'success', text: lines.join('\n') }
+  }
+
+  /* ───────────── 撤销：走宿主 sessionController.fork ───────────── */
+  if (parsed.action === 'rewind') {
+    const handle = state.rewind ?? null
+    if (handle === null) return { kind: 'error', text: '撤销模块没挂上。' }
+    if (parsed.sub === 'list') {
+      return { kind: 'success', text: `${handle.status()}\n${formatBoundaries(handle.boundaries(key))}` }
+    }
+    if (!handle.available()) {
+      return { kind: 'error', text: '这个宿主没有 sessionController.fork，撤不了。' }
+    }
+    const found = handle.boundaries(key)
+    if (found.error !== null) return { kind: 'error', text: `读不到回合边界：${found.error}` }
+    if (found.boundaries.length === 0) {
+      return { kind: 'error', text: '这个会话里还没有已完成回合，没得撤。' }
+    }
+    /* 「撤 N 个回合」= 把前缀截到倒数第 N 个回合**之前**那个 turn/end 之后。
+     * 故目标 index = 长度 - N - 1：撤 1 个落在倒数第二个边界上 ——
+     * fork 到最后那个边界等于什么都没撤（它本来就已包含全部事件）。 */
+    const index = found.boundaries.length - parsed.count - 1
+    const target = index >= 0 ? found.boundaries[index] : undefined
+    if (target === undefined) {
+      return {
+        kind: 'error',
+        text: `只有 ${found.boundaries.length} 个已完成回合，撤不了 ${parsed.count} 个（最多撤 ${Math.max(0, found.boundaries.length - 1)} 个）。`,
+      }
+    }
+    return handle.fork(key, target.seq).then((result) => {
+      if (result.ok !== true) return { kind: 'error', text: `撤销失败：${result.error}` }
+      return {
+        kind: 'success',
+        text:
+          `已撤销 ${parsed.count} 个回合，新会话：${result.sessionId ?? '（宿主没回 id）'}\n` +
+          `前缀截到 #${target.turn ?? '?'}（seq ${target.seq}）。\n` +
+          `原会话没有被动过 —— fork 出来的新会话在侧栏里，切过去继续。`,
+      }
+    })
+  }
+
+  /* ───────────── 出口闸门：ze_net.py check 的一次性按钮 ───────────── */
+  if (parsed.action === 'egress') {
+    const api = state.egress ?? null
+    if (api === null) return { kind: 'error', text: '出口闸门模块没挂上。' }
+    if (parsed.sub === 'status') return { kind: 'success', text: `出口闸门：${api.status()}` }
+    return api.probe(false).then((result) => {
+      const head = result.ok === true ? '✅ 出口校验通过' : '❌ 出口校验未通过'
+      const lines = [head]
+      if (result.reason) lines.push(`原因：${result.reason}`)
+      if (result.verdict && result.verdict !== result.reason) lines.push(`结论：${result.verdict}`)
+      lines.push(`脚本：${result.script}`)
+      if (result.lines?.length > 1) {
+        lines.push('--- 原始输出 ---')
+        lines.push(...result.lines.slice(0, 40))
+      }
+      return { kind: result.ok === true ? 'success' : 'error', text: lines.join('\n') }
+    })
+  }
+
   /* status / reload：命令那条路按「本轮真实会注入什么」取一次值 —— 走的是与宿主装配时
    * **同一个** sectionText({ agent })，所以显示的长度就是模型真正收到的长度（含静音与追加的影响）。
    * 面板那条路没有 agent，见上面的注释：只报盘上正文，长度字段留空。 */
@@ -767,6 +968,11 @@ function runSessionAction({ key, parsed, context = null }, state) {
     refusalRetry: formatRefusalRetryStatus(state.refusalRetry ?? null),
     fuseGuard: formatFuseGuardStatus(state.fuseGuard ?? null),
     chatCommand: formatChatCommandStatus(state.chatCommand ?? null),
+    /* 新增三块：默认（自证口令）不显示，`/ze 状态` 与面板才摊开。 */
+    rule: ruleInfo(config, state.getRuleOverride?.() ?? null),
+    rewind: state.rewind?.status?.() ?? '未挂载',
+    egress: state.egress?.status?.() ?? '未挂载',
+    verbose: parsed.verbose === true || fromPanel,
   }
 
   if (parsed.action === 'reload') {
