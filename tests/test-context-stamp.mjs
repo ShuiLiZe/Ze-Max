@@ -17,7 +17,7 @@
  * 另外验证：静音、workspace 过滤、stealth 正文切换都不会把戳记逻辑搞坏。
  */
 import assert from 'node:assert/strict'
-import { apply } from './index.js'
+import { apply } from '../index.js'
 
 /** 极简宿主替身：只记录被注册的 section / context / variable，并当成 cordis 事件面用。 */
 function makeCtx() {

@@ -19,12 +19,12 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__) {
       let React
       try {
         React = require('react')
-      } catch {}
+      } catch (e) { console.debug('[Ze Max] require react 失败：', e?.message ?? e) }
       if (!React && typeof window !== 'undefined') React = window.React
       let ReactDOM = null
       try {
         ReactDOM = require('react-dom')
-      } catch {}
+      } catch (e) { console.debug('[Ze Max] require react-dom 失败：', e?.message ?? e) }
       if (!ReactDOM && typeof window !== 'undefined') ReactDOM = window.ReactDOM
 
       const h = React && React.createElement
@@ -301,11 +301,17 @@ if (typeof window !== 'undefined' && window.__ModuleLoader__) {
             { className: 'ze-max-card' },
             h('h3', { className: 'ze-max-card-title' }, '注入通道'),
             h(Row, { label: '插件版本' }, `v${status.version ?? '—'} · DSH ${dsh.version ?? '未知'}`),
-            h(Row, { label: '提示词段' }, `${channels.section?.ok ? h(Badge, { ok: true }, '已挂') : h(Badge, { ok: false }, '未挂')} ${channels.section?.name ?? config.sectionName ?? ''} @${config.order ?? ''}`),
+            h(
+              Row,
+              { label: '提示词段' },
+              channels.section?.ok ? h(Badge, { ok: true }, '已挂') : h(Badge, { ok: false }, '未挂'),
+              ` ${channels.section?.name ?? config.sectionName ?? ''} @${config.order ?? ''}`,
+            ),
             h(
               Row,
               { label: '运行时上下文' },
-              `${channels.context?.ok ? h(Badge, { ok: true }, '已挂') : h(Badge, { ok: false }, '未挂')} ${config.contextName ?? ''} @${config.contextOrder ?? ''} · mode=${config.contextMode ?? 'brief'}`,
+              channels.context?.ok ? h(Badge, { ok: true }, '已挂') : h(Badge, { ok: false }, '未挂'),
+              ` ${config.contextName ?? ''} @${config.contextOrder ?? ''} · mode=${config.contextMode ?? 'brief'}`,
             ),
             channels.context?.error ? h(Row, { label: '上下文关闭原因' }, channels.context.error) : null,
             h(Row, { label: '工作区覆盖' }, config.workspaceFile === false ? '已关闭' : (config.workspaceFile ?? '')),
@@ -863,7 +869,7 @@ button.ze-max-item{cursor:pointer}
             for (const off of offs) {
               try {
                 off()
-              } catch {}
+              } catch (e) { console.debug('[Ze Max] 注销监听器失败：', e?.message ?? e) }
             }
             style.remove()
             store.dispose()

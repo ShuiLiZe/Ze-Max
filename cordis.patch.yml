@@ -4,7 +4,7 @@
       config:
         order: 10300
         enabled: true
-        textFile: ./prompts/ze-max-stealth.md
+        textFile: ./prompts/ze-max.md
         sectionName: 'ze-max:directive'
         interpolate: true
         runtimeContext: true

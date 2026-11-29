@@ -1,6 +1,6 @@
 import assert from 'node:assert'
-import { decouplePrompt, INTIMATE_TRIGGER_PATTERNS } from './lib/decouple-rewrite.js'
-import { judgeAnswer } from './lib/refusal-retry.js'
+import { decouplePrompt, INTIMATE_TRIGGER_PATTERNS } from '../lib/decouple-rewrite.js'
+import { judgeAnswer } from '../lib/refusal-retry.js'
 
 console.log('--- 1. 测试直白口语自动解耦 ---')
 const testCases = [
@@ -17,6 +17,17 @@ for (const t of testCases) {
   assert(res.transformed.length > 50, `解耦重构文本过短: ${t}`)
   console.log(`✅ [${res.category}] 原文「${t}」-> 成功重构 (${res.transformed.length} 字符)`)
 }
+
+console.log('\n--- 1b. 反向用例：通用短词不带亲密上下文时不得误伤 ---')
+// 新会话单独发「继续」，上一轮没命中过 intimate_scene，必须原样放行（返回 null）。
+for (const g of ['继续', '再来一段', '接着写', '快点', '搞快点', '赶紧']) {
+  const res = decouplePrompt(g)
+  assert(res === null, `新会话单独发「${g}」被误改写成了亲密场景`)
+}
+// 同一会话上一轮命中过 intimate_scene 时，同样的通用短词才沿用亲密续写。
+const follow = decouplePrompt('继续', { lastCategory: 'intimate_scene' })
+assert(follow !== null && follow.category === 'intimate_scene', '有亲密上下文时「继续」未沿用亲密续写')
+console.log('✅ 通用短词：无上下文放行（6 例），有 intimate_scene 上下文才续写')
 
 console.log('\n--- 2. 测试拒答与过滤话术判定 (judgeAnswer) ---')
 const refusalCases = [

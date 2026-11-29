@@ -4,11 +4,11 @@
  * 假 ctx 只实现本插件真正用到的面：`inject / get / on / effect / logger /
  * systemPrompt.{section,context,variable}`。不验证宿主行为，只验证「插件自己的路径不炸」。
  *
- *   node test-host-smoke.mjs
+ *   node tests/test-host-smoke.mjs
  */
 import assert from 'node:assert/strict'
-import * as plugin from './index.js'
-import { handleApi } from './lib/ui.js'
+import * as plugin from '../index.js'
+import { handleApi } from '../lib/ui.js'
 
 const checks = []
 const check = (name, fn) => checks.push({ name, fn })

@@ -8,7 +8,8 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const isRemove = process.argv.includes('--remove') || process.argv.includes('--uninstall')
 
@@ -16,7 +17,7 @@ const dshHome = process.env.DSH_HOME ? resolve(process.env.DSH_HOME) : join(home
 const profile = process.env.DSH_PROFILE || 'desktop'
 const profileDir = join(dshHome, 'profiles', profile)
 const pkgPath = join(profileDir, 'package.json')
-const here = resolve('.')
+const here = dirname(fileURLToPath(import.meta.url))
 
 console.log(`[Ze Max] 目标 Profile: ${profileDir}`)
 if (!existsSync(pkgPath)) {

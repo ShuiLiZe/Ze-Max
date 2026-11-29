@@ -37,7 +37,7 @@ import {
 } from './lib/refusal-retry.js'
 import { attachFuseGuard, formatFuseGuardStatus } from './lib/fuse-guard.js'
 import { attachChatCommand, formatChatCommandStatus } from './lib/chat-command.js'
-import { attachDecoupleRewrite } from './lib/decouple-rewrite.js'
+import { attachDecoupleRewrite, formatDecoupleStatus } from './lib/decouple-rewrite.js'
 import {
   COMMAND_DESCRIPTION,
   COMMAND_HINT,
@@ -241,7 +241,7 @@ export function apply(ctx, rawConfig) {
    * ACP 压缩不产生 DSH 的 `compaction/*` 事件，所以不能只靠事件名。 */
   const STAMP_EVERY_STEPS = 16
   /** session 对象 → 扫描游标 / 最近 turn·step / 戳记序号 / 是否见过压缩 */
-  const stampState = new Map()
+  const stampState = new WeakMap()
 
   const textOfMessage = (message) => {
     const content = message?.content
@@ -730,9 +730,9 @@ function runSessionAction({ key, parsed, context = null }, state) {
   const { config, log, readText, sectionText, mutedSessions, appended } = state
 
   if (parsed.action === 'error') return { kind: 'error', text: parsed.message }
-  /* rules / egress 是全局的（不针对某个会话）：面板与命令都不带 sessionId 也要能用。
+  /* rules / egress / decouple 是全局的（不针对某个会话）：面板与命令都不带 sessionId 也要能用。
    * 其余动作都是会话级，取不到会话 id 就如实报错，绝不退化成全局开关。 */
-  const sessionFree = parsed.action === 'rules' || parsed.action === 'egress'
+  const sessionFree = parsed.action === 'rules' || parsed.action === 'egress' || parsed.action === 'decouple'
   if (!sessionFree && (typeof key !== 'string' || key === '')) {
     return { kind: 'error', text: '未指定会话。' }
   }
@@ -779,7 +779,6 @@ function runSessionAction({ key, parsed, context = null }, state) {
 
   if (parsed.action === 'append') {
     appended.set(key, parsed.value)
-    const flat = parsed.value.replace(/\s+/gu, ' ')
     return {
       kind: 'success',
       text:
@@ -829,10 +828,35 @@ function runSessionAction({ key, parsed, context = null }, state) {
     }
   }
 
+  /* ───────────── 自动解耦：运行期开关 ───────────── */
+  if (parsed.action === 'decouple') {
+    const handle = state.autoDecouple ?? null
+    if (handle === null || !handle.options) {
+      return { kind: 'error', text: '自动解耦模块没挂上（宿主 ctx 缺少 on()）。' }
+    }
+    if (parsed.sub === 'on' || parsed.sub === 'off') {
+      const next = parsed.sub === 'on'
+      if (typeof handle.setEnabled === 'function') handle.setEnabled(next)
+      else handle.options.enabled = next
+      log.info(`[Ze Max] autoDecouple 运行期切换：enabled=${next}`)
+      return {
+        kind: 'success',
+        text: next
+          ? '自动解耦已打开（内存生效，无需重启；重启后由补丁行 autoDecouple.enabled 决定）。'
+          : '自动解耦已关闭（内存生效；已注入的回合不受影响）。',
+      }
+    }
+    return {
+      kind: 'success',
+      text: `${formatDecoupleStatus(handle.snapshot ? handle.snapshot() : handle.stats)}\n切换：/ze 解耦 开 | /ze 解耦 关`,
+    }
+  }
+
   /* ───────────── 规则集：运行期切换注入正文 ───────────── */
   if (parsed.action === 'rules') {
     if (parsed.sub === 'reset') {
-      const had = state.setRuleOverride(null)
+      const had = state.getRuleOverride()
+      state.setRuleOverride(null)
       return {
         kind: 'success',
         text: had === null
@@ -967,6 +991,7 @@ function runSessionAction({ key, parsed, context = null }, state) {
     contextOffReason: state.registration.context.error,
     refusalRetry: formatRefusalRetryStatus(state.refusalRetry ?? null),
     fuseGuard: formatFuseGuardStatus(state.fuseGuard ?? null),
+    autoDecouple: formatDecoupleStatus(state.autoDecouple?.snapshot?.() ?? state.autoDecouple?.stats ?? null),
     chatCommand: formatChatCommandStatus(state.chatCommand ?? null),
     /* 新增三块：默认（自证口令）不显示，`/ze 状态` 与面板才摊开。 */
     rule: ruleInfo(config, state.getRuleOverride?.() ?? null),
@@ -984,7 +1009,7 @@ function runSessionAction({ key, parsed, context = null }, state) {
         : before === picked.text.length
           ? '（与上次相同）'
           : `（上次 ${before}，相差 ${picked.text.length - before > 0 ? '+' : ''}${picked.text.length - before}）`
-    log.info(`[破甲] reload（${fromPanel ? 'GUI 面板' : '命令'}）：盘上正文 ${picked.text.length} 字符${delta}`)
+    log.info(`[Ze Max] reload（${fromPanel ? 'GUI 面板' : '命令'}）：盘上正文 ${picked.text.length} 字符${delta}`)
     return { kind: 'success', text: `已重读盘上正文：${picked.text.length} 字符${delta}\n来自 ${picked.source}\n\n${formatStatus(info)}` }
   }
 

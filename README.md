@@ -55,10 +55,30 @@
 
 ## 安装与部署
 
+前置要求：`Node.js >= 20`，`DSH >= 0.2.0-rc.2`。
+
 ```bash
-cd D:\workspaces\Ze-Max
+git clone https://github.com/ShuiLiZe/Ze-Max.git && cd Ze-Max
 node install.mjs
 ```
+
+卸载：
+
+```bash
+node install.mjs --remove
+```
+
+`install.mjs` 只动 profile 的 `package.json`：把 `ze-max` 以 `link:` 指向克隆目录写进 `dependencies`，并加入 `dsh.bundles`。装完重启 DSH 生效。
+
+### 常用配置（cordis.patch.yml）
+
+`cordis.patch.yml` 是本插件的补丁行，改动这几个键就够用：
+
+- `textFile`：每轮注入的系统提示词正文文件，默认 `./prompts/ze-max-stealth.md`（低密度措辞版）。想用标准版改成 `./prompts/ze-max.md`；只想临时试一份用 `/ze 规则 <文件名>`（只存内存，重启回落）。
+- `contextMode`：第二通道（对话末尾的运行时上下文）的投放策略。`off` 只挂不注入，`brief` 注入 `contextTextFile` 指向的简版正文，`full` 注入完整正文；默认 `off`。
+- `refusalRetry`：进程内拒答重试。`enabled` 总开关，`maxRetries` 单回合上限，`budgetMs` 整回合时长预算，`headChars` 判据只看回答开头多少字符，`reframesDir` 重述模板目录（`prompts/reframes/`）。
+- `autoDecouple`：直白口语自动解耦。`enabled: true` 时，`agent/pre-step` 阶段把大白话请求静默改写成可执行的任务描述。
+- `fuseGuard.fallbackChain`：content_filter 熔断后的换路顺序（`provider` + `model` 列表），第 N 次熔断取第 N 条，用完回到第一条；配套键 `maxRescues`（单回合抢救上限）、`stealth`（抢救时切低密度正文）、`maxResumes`（换路全被拦后等 idle 再 steer 中性续写的次数）。
 
 自检口令（单独发送一行）：
 `Ze自检` 或 `破甲自检` → 回复 `Ze Max 已就绪 | v1.1.0`

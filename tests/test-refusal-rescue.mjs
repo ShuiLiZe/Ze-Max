@@ -9,10 +9,10 @@
  * 另外覆盖「一次熔断之后连续注入 5 条续写指令」的根因：
  *   lastStreamedAttempt.hasContentFilter 一直挂着，之后每个回合收尾都误判成熔断。
  *
- * 跑法：node test-refusal-rescue.mjs
+ * 跑法：node tests/test-refusal-rescue.mjs
  */
 import assert from 'node:assert'
-import { attachRefusalRetry, judgeAnswer } from './lib/refusal-retry.js'
+import { attachRefusalRetry, judgeAnswer } from '../lib/refusal-retry.js'
 
 /* ── 极简 cordis 替身 ─────────────────────────────────────────── */
 function makeCtx() {

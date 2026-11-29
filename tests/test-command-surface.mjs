@@ -1,14 +1,14 @@
 /**
  * 新增命令面的自测（不需要宿主，纯函数 + 只读盘）。
  *
- *   node test-command-surface.mjs
+ *   node tests/test-command-surface.mjs
  */
 import assert from 'node:assert/strict'
-import { parseCommandInput, formatStatus, COMMAND_HINT, USAGE } from './lib/command.js'
-import { formatVerbose, listRules, ruleInfo, parseEgress } from './lib/report.js'
-import { turnBoundaries, formatBoundaries } from './lib/rewind.js'
-import { egressStatus, clearEgressCache } from './lib/egress.js'
-import { normalizeConfig } from './lib/directive.js'
+import { parseCommandInput, formatStatus, COMMAND_HINT, USAGE } from '../lib/command.js'
+import { formatVerbose, listRules, ruleInfo, parseEgress } from '../lib/report.js'
+import { turnBoundaries, formatBoundaries } from '../lib/rewind.js'
+import { egressStatus, clearEgressCache } from '../lib/egress.js'
+import { normalizeConfig } from '../lib/directive.js'
 
 const checks = []
 const check = (name, fn) => checks.push({ name, fn })

@@ -13,7 +13,7 @@
  *   8. 状态行 / 链健康度 / 探测缓存
  */
 import assert from 'node:assert/strict'
-import { attachFuseGuard, isFuseFailure, normalizeFuseGuard, formatFuseGuardStatus } from './lib/fuse-guard.js'
+import { attachFuseGuard, isFuseFailure, normalizeFuseGuard, formatFuseGuardStatus } from '../lib/fuse-guard.js'
 
 const CHAIN = [
   { provider: 'aent2api', model: 'deepseek-v4-pro' },

@@ -14,3 +14,7 @@ coverage/
 *.swp
 *.bak
 *.bak-*
+test-report.txt
+ze-max-review*.zip
+core-dump*.txt
+*-dump*.txt
